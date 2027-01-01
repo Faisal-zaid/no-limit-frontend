@@ -19,7 +19,6 @@
   --color-brand-soft: #f3edfb;
   --color-cream: #fffaf1;
   --color-sand: #fdf0da;
-  --color-apricot: #f6b26b;
   --color-honey: #e9a820;
   --color-surface: #faf9f7;
   --color-line: #e8e4ee;
@@ -125,7 +124,7 @@ body {
   }
 }
 
-/* Shared building blocks for every page apart from the poster-style home */
+/* Shared building blocks for every page on the site */
 @layer components {
   .page-container {
     @apply mx-auto w-full max-w-7xl pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8;
@@ -182,29 +181,11 @@ body {
     display: none;
   }
 
-  /* Yellow to Orange Radial Gradient matching the poster background */
-  .bg-nolimit-poster {
-    background: radial-gradient(
-      circle at 50% 35%,
-      #FFD000 0%,
-      #FF9100 50%,
-      #F26A00 100%
-    );
-  }
-
   /* Soft daylight version of the poster colours, used behind the home hero */
   .bg-hero-wash {
     background:
       radial-gradient(60rem 40rem at 82% 30%, rgb(246 178 107 / 0.55), transparent 70%),
       radial-gradient(45rem 30rem at 8% 0%, rgb(233 168 32 / 0.22), transparent 70%),
       linear-gradient(180deg, var(--color-cream), var(--color-sand));
-  }
-
-  .text-nolimit-purple {
-    color: #5801B8;
-  }
-
-  .shadow-nolimit-text {
-    filter: drop-shadow(2px 3px 0px #2D0063);
   }
 }
