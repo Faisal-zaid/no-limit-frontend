@@ -73,8 +73,8 @@ export default function Hero() {
           </ul>
         </div>
 
-        {/* RIGHT COLUMN: HERO IMAGE */}
-        <div className="w-full flex justify-center split:justify-end">
+        {/* HERO IMAGE: above the text on small screens, right column on wide ones */}
+        <div className="order-first w-full flex justify-center split:order-none split:justify-end">
           <HeroShowcase />
         </div>
 
