@@ -82,25 +82,67 @@ body {
 @keyframes swing {
   0%,
   100% {
-    rotate: -0.8deg;
+    rotate: -1.6deg;
   }
   50% {
-    rotate: 0.8deg;
+    rotate: 1.6deg;
   }
 }
 
 @theme inline {
-  --animate-swing: swing 7s ease-in-out infinite;
+  --animate-swing: swing 4.5s ease-in-out infinite;
 }
 
 @keyframes float {
   50% {
-    translate: 0 -0.4rem;
+    translate: 0 -0.6rem;
   }
 }
 
 @theme inline {
-  --animate-float: float 7s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+}
+
+@keyframes sunburst {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@theme inline {
+  --animate-sunburst: sunburst 90s linear infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    rotate: 45deg;
+  }
+}
+
+@theme inline {
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%,
+  65% {
+    translate: -150% 0;
+  }
+  100% {
+    translate: 450% 0;
+  }
+}
+
+@theme inline {
+  --animate-shine: shine 4s ease-in-out infinite;
 }
 
 @keyframes marquee {
