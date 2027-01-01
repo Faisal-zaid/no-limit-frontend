@@ -82,67 +82,25 @@ body {
 @keyframes swing {
   0%,
   100% {
-    rotate: -1.6deg;
+    rotate: -0.8deg;
   }
   50% {
-    rotate: 1.6deg;
+    rotate: 0.8deg;
   }
 }
 
 @theme inline {
-  --animate-swing: swing 4.5s ease-in-out infinite;
+  --animate-swing: swing 7s ease-in-out infinite;
 }
 
 @keyframes float {
   50% {
-    translate: 0 -0.6rem;
+    translate: 0 -0.4rem;
   }
 }
 
 @theme inline {
-  --animate-float: float 5s ease-in-out infinite;
-}
-
-@keyframes sunburst {
-  to {
-    rotate: 1turn;
-  }
-}
-
-@theme inline {
-  --animate-sunburst: sunburst 90s linear infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    scale: 0.4;
-    rotate: 0deg;
-  }
-  50% {
-    opacity: 1;
-    scale: 1;
-    rotate: 45deg;
-  }
-}
-
-@theme inline {
-  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
-}
-
-@keyframes shine {
-  0%,
-  65% {
-    translate: -150% 0;
-  }
-  100% {
-    translate: 450% 0;
-  }
-}
-
-@theme inline {
-  --animate-shine: shine 4s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -223,13 +181,11 @@ body {
     display: none;
   }
 
-  /* The original poster glow, in softer colours */
+  /* Soft daylight version of the poster colours, used behind the home hero */
   .bg-hero-wash {
-    background: radial-gradient(
-      circle at 50% 35%,
-      var(--color-cream) 0%,
-      var(--color-sand) 50%,
-      #f8cf98 100%
-    );
+    background:
+      radial-gradient(60rem 40rem at 82% 30%, rgb(246 178 107 / 0.55), transparent 70%),
+      radial-gradient(45rem 30rem at 8% 0%, rgb(233 168 32 / 0.22), transparent 70%),
+      linear-gradient(180deg, var(--color-cream), var(--color-sand));
   }
 }
