@@ -2,20 +2,27 @@
 
 import { useEffect, useState } from "react";
 
+import SectionHeader from "@/admin/sectionheader";
 import CategoryManager from "@/admin/categorymanager";
 import ProductManager from "@/admin/productmanager";
 import OrderManager from "@/admin/ordermanager";
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { ExternalLink, LayoutGrid, LogOut, Package, ShoppingBag, Users } from "lucide-react";
 import { AuthCard, PasswordField, TextField } from "@/components/AuthCard";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
-const TABS = ["Orders", "Products", "Categories", "Team"];
+const TABS = [
+  { name: "Orders", Icon: ShoppingBag },
+  { name: "Products", Icon: Package },
+  { name: "Categories", Icon: LayoutGrid },
+  { name: "Team", Icon: Users },
+];
 
 export default function Admin() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [tab, setTab] = useState("Orders");
+  const [adminName, setAdminName] = useState("");
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -47,6 +54,7 @@ export default function Admin() {
 
           // Only allow admins into the admin panel
           if (user.role === "admin") {
+            setAdminName(user.username);
             setIsLoggedIn(true);
           } else {
             setIsLoggedIn(false);
@@ -128,6 +136,7 @@ export default function Admin() {
         return;
       }
 
+      setAdminName(user.username);
       setIsLoggedIn(true);
       setUsername("");
       setPassword("");
@@ -239,41 +248,68 @@ export default function Admin() {
   }
 
   return (
-    <main className="flex-1">
-      <header className="border-b border-line bg-white">
-        <div className="page-container">
-          <div className="flex items-center justify-between gap-4 py-3">
-            <h1 className="text-xl font-bold text-ink">Shop admin</h1>
+    <main className="flex-1 bg-surface lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      {/* Top bar on small screens, sidebar on large ones */}
+      <aside className="border-b border-line bg-white lg:border-r lg:border-b-0">
+        <div className="flex flex-col gap-3 p-4 lg:sticky lg:top-0 lg:h-svh lg:gap-6">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold text-ink">Shop admin</h1>
+              <p className="truncate text-sm text-muted">Signed in as {adminName}</p>
+            </div>
+            <button type="button" onClick={handleLogout} className="btn btn-secondary shrink-0 lg:hidden">
+              <LogOut size={16} aria-hidden="true" /> Log out
+            </button>
+          </div>
+
+          <nav aria-label="Admin sections">
+            <ul className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:gap-1">
+              {TABS.map(({ name, Icon }) => (
+                <li key={name} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setTab(name)}
+                    aria-current={tab === name ? "page" : undefined}
+                    className="chip gap-2 lg:min-h-11 lg:w-full lg:rounded-xl lg:border-transparent lg:aria-[current]:border-brand"
+                  >
+                    <Icon size={18} aria-hidden="true" />
+                    {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-auto hidden flex-col gap-2 lg:flex">
+            <Link href="/" className="btn btn-secondary">
+              <ExternalLink size={16} aria-hidden="true" /> View shop
+            </Link>
             <button type="button" onClick={handleLogout} className="btn btn-secondary">
               <LogOut size={16} aria-hidden="true" /> Log out
             </button>
           </div>
-          <nav aria-label="Admin sections" className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-3">
-            {TABS.map((name) => (
-              <button key={name} type="button" onClick={() => setTab(name)} aria-current={tab === name ? "true" : undefined} className="chip">
-                {name}
-              </button>
-            ))}
-          </nav>
         </div>
-      </header>
+      </aside>
 
-      <div className="page-container py-6 sm:py-8">
+      <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {tab === "Orders" && <OrderManager />}
         {tab === "Products" && <ProductManager />}
         {tab === "Categories" && <CategoryManager />}
         {tab === "Team" && (
-          <section className="card max-w-2xl p-5 sm:p-6">
-            <h2 className="text-lg font-bold text-ink">Add an admin</h2>
-            <p className="mt-1 mb-4 text-sm text-muted">Promote an existing customer account.</p>
-            <form onSubmit={handlePromoteUser} className="flex flex-col gap-3 sm:flex-row">
-              <input aria-label="Customer username" value={promoteUsername} onChange={(e) => setPromoteUsername(e.target.value)} placeholder="Customer's username" autoCapitalize="none" className="field sm:flex-1" />
-              <button type="submit" disabled={promoting} className="btn btn-primary">
-                {promoting ? "Promoting…" : "Make admin"}
-              </button>
-            </form>
-            {promoteMessage && <p role="status" className="alert-success mt-4">{promoteMessage}</p>}
-            {promoteError && <p role="alert" className="alert-error mt-4">{promoteError}</p>}
+          <section className="space-y-6">
+            <SectionHeader title="Team" description="Give another account access to this panel." />
+            <div className="card max-w-2xl p-5 sm:p-6">
+              <h3 className="font-bold text-ink">Add an admin</h3>
+              <p className="mt-1 mb-4 text-sm text-muted">Enter the username of an existing customer account.</p>
+              <form onSubmit={handlePromoteUser} className="flex flex-col gap-3 sm:flex-row">
+                <input aria-label="Customer username" value={promoteUsername} onChange={(e) => setPromoteUsername(e.target.value)} placeholder="Customer's username" autoCapitalize="none" className="field sm:flex-1" />
+                <button type="submit" disabled={promoting} className="btn btn-primary">
+                  {promoting ? "Promoting…" : "Make admin"}
+                </button>
+              </form>
+              {promoteMessage && <p role="status" className="alert-success mt-4">{promoteMessage}</p>}
+              {promoteError && <p role="alert" className="alert-error mt-4">{promoteError}</p>}
+            </div>
           </section>
         )}
       </div>
