@@ -22,6 +22,9 @@ export default function HomeHeader() {
       <nav aria-label="Primary" className="order-last w-full md:order-none md:w-auto">
         <ul className="flex justify-center gap-1">
           <li>
+            <Link href="/Services" className={NAV_LINK}>Services</Link>
+          </li>
+          <li>
             <Link href="/categoriespage" className={NAV_LINK}>Collections</Link>
           </li>
           <li>
