@@ -3,6 +3,9 @@ import { rancho, londrina } from "@/app/fonts";
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/contact";
 
+const BUTTON =
+  "inline-flex min-h-13 w-full items-center justify-center rounded-xl border-2 border-brand px-8 text-lg font-black shadow-[2px_3px_0px_var(--color-brand-deep)] transition sm:w-auto";
+
 export default function Hero() {
   return (
     <div className="flex w-full max-w-7xl flex-1 flex-col mx-auto py-4 sm:py-6 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-8 lg:pr-8 text-brand">
@@ -85,29 +88,7 @@ export default function Hero() {
 
           {/* BUTTONS */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto">
-
-            <Link
-              href="/Services"
-              className="
-                bg-brand
-                text-brand-gold
-                border-2
-                border-brand
-                px-6
-                py-3
-                rounded-[12px]
-                text-sm
-                sm:text-base
-                text-center
-                font-black
-                shadow-[2px_3px_0px_#2D0063]
-                hover:bg-brand-deep
-                hover:text-white
-                transition
-                w-full
-                sm:w-auto
-              "
-            >
+            <Link href="/Services" className={`${BUTTON} bg-brand text-brand-gold hover:bg-brand-deep hover:text-white`}>
               VISIT SHOP
             </Link>
 
@@ -117,32 +98,11 @@ export default function Hero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="
-                border-2
-                border-brand
-                text-brand
-                bg-white/10
-                backdrop-blur-sm
-                px-6
-                py-3
-                rounded-[12px]
-                text-center
-                text-sm
-                sm:text-base
-                font-black
-                shadow-[2px_3px_0px_#2D0063]
-                hover:bg-brand
-                hover:text-brand-gold
-                transition
-                w-full
-                sm:w-auto
-              "
+              className={`${BUTTON} text-brand bg-white/20 hover:bg-brand hover:text-brand-gold`}
             >
               CONTACT US
             </a>
-
           </div>
-
         </div>
 
         {/* RIGHT COLUMN: HERO IMAGE */}
