@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-[#5801B8]">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-brand">
 
       {/* =====================================================
           HEADER (Mobile & PC Optimized - Top Line Removed)
@@ -26,18 +26,18 @@ export default function Hero() {
               className="w-[50px] sm:w-[68px] lg:w-[77px] h-auto object-contain"
             />
 
-            <p className="sm:hidden text-xs tracking-wide text-[#5801B8]">
+            <p className="sm:hidden text-xs tracking-wide text-brand">
               NAIROBI, KE
             </p>
           </div>
 
-          <p className="hidden sm:block text-sm lg:text-base tracking-wide text-[#5801B8]">
+          <p className="hidden sm:block text-sm lg:text-base tracking-wide text-brand">
             NAIROBI, KE
           </p>
 
           {/* BRAND DESCRIPTION */}
           <div className="text-center sm:text-right">
-            <p className="text-xs sm:text-sm lg:text-base tracking-wide text-[#5801B8]">
+            <p className="text-xs sm:text-sm lg:text-base tracking-wide text-brand">
               CUSTOM BRANDING & MERCHANDISE
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function Hero() {
 
         {/* BOTTOM NAV (Border removed) */}
         <div className="mt-3 sm:mt-4">
-          <ul className="flex justify-center sm:justify-end items-center gap-4 sm:gap-8 lg:gap-12 text-xs sm:text-base lg:text-[18px] list-none tracking-wide text-[#5801B8]">
+          <ul className="flex justify-center sm:justify-end items-center gap-4 sm:gap-8 lg:gap-12 text-xs sm:text-base lg:text-[18px] list-none tracking-wide text-brand">
             <li className="cursor-pointer hover:opacity-75 transition">
               COLLECTIONS
             </li>
@@ -70,7 +70,7 @@ export default function Hero() {
 
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
-            <h1 className="text-[#5801B8] drop-shadow-[2px_3px_0px_#2D0063] text-[36px] sm:text-[54px] lg:text-[62px] leading-[0.98] font-black tracking-tight uppercase">
+            <h1 className="text-brand drop-shadow-[2px_3px_0px_#2D0063] text-[36px] sm:text-[54px] lg:text-[62px] leading-[0.98] font-black tracking-tight uppercase">
               NO LIMIT BRANDS
               <br />
               CRAFTED FOR
@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
 
           {/* DESCRIPTION */}
-          <div className="text-[16px] sm:text-[19px] lg:text-[21px] leading-[1.6] text-[#5801B8] max-w-xl">
+          <div className="text-[16px] sm:text-[19px] lg:text-[21px] leading-[1.6] text-brand max-w-xl">
             <p>
               Delivering custom print and branding experiences that blend
               visual clarity with premium production. Built for brands,
@@ -97,10 +97,10 @@ export default function Hero() {
             <Link
               href="/Services"
               className="
-                bg-[#5801B8]
-                text-[#FFD000]
+                bg-brand
+                text-brand-gold
                 border-2
-                border-[#5801B8]
+                border-brand
                 px-6
                 py-3
                 rounded-[12px]
@@ -109,7 +109,7 @@ export default function Hero() {
                 text-center
                 font-black
                 shadow-[2px_3px_0px_#2D0063]
-                hover:bg-[#2D0063]
+                hover:bg-brand-deep
                 hover:text-white
                 transition
                 w-full
@@ -125,8 +125,8 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="
                 border-2
-                border-[#5801B8]
-                text-[#5801B8]
+                border-brand
+                text-brand
                 bg-white/10
                 backdrop-blur-sm
                 px-6
@@ -137,8 +137,8 @@ export default function Hero() {
                 sm:text-base
                 font-black
                 shadow-[2px_3px_0px_#2D0063]
-                hover:bg-[#5801B8]
-                hover:text-[#FFD000]
+                hover:bg-brand
+                hover:text-brand-gold
                 transition
                 w-full
                 sm:w-auto

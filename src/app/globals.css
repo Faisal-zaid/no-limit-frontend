@@ -6,6 +6,9 @@
 }
 
 @theme inline {
+  --color-brand: #5801b8;
+  --color-brand-deep: #2d0063;
+  --color-brand-gold: #ffd000;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
