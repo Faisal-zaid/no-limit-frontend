@@ -146,7 +146,7 @@ export default function Hero() {
         <div className="w-full flex justify-center split:justify-end">
           <Image
             src="/images/latest background2.png"
-            alt="No Limit Brands"
+            alt="Branded merchandise: roll-up banner, flag, umbrella, apron, tote bag, notebook, mug and lanyards"
             width={525}
             height={475}
             sizes="(min-width: 1024px) 36rem, (min-width: 640px) 29rem, 92vw"
