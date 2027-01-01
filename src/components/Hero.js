@@ -151,7 +151,7 @@ export default function Hero() {
             height={475}
             sizes="(min-width: 1024px) 36rem, (min-width: 640px) 29rem, 92vw"
             preload
-            className="w-full max-w-[320px] sm:max-w-[460px] lg:max-w-[540px] h-auto object-contain drop-shadow-2xl"
+            className="w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[36rem] max-h-[75svh] h-auto object-contain drop-shadow-2xl"
           />
         </div>
 
