@@ -245,15 +245,14 @@ export function CartProvider({ children }) {
         "PRODUCT ADDED TO CART:",
         productForCart
       );
+      return true;
     } catch (error) {
       console.error(
         "Failed to add product to cart:",
         error
       );
 
-      alert(
-        "There was a problem adding the image to your cart."
-      );
+      return false;
     }
   }
 
