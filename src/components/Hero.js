@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { rancho, londrina } from "@/app/fonts";
 import Link from "next/link";
+import HeroShowcase from "@/components/HeroShowcase";
 import { whatsappUrl } from "@/lib/contact";
 
 const BUTTON =
@@ -107,15 +108,7 @@ export default function Hero() {
 
         {/* RIGHT COLUMN: HERO IMAGE */}
         <div className="w-full flex justify-center split:justify-end motion-safe:animate-rise-in [animation-delay:150ms]">
-          <Image
-            src="/images/latest background2.png"
-            alt="Branded merchandise: roll-up banner, flag, umbrella, apron, tote bag, notebook, mug and lanyards"
-            width={525}
-            height={475}
-            sizes="(min-width: 1024px) 36rem, (min-width: 640px) 29rem, 92vw"
-            preload
-            className="w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-[36rem] max-h-[75svh] h-auto object-contain drop-shadow-2xl"
-          />
+          <HeroShowcase />
         </div>
 
       </section>
