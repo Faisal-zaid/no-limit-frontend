@@ -44,7 +44,9 @@ export default function HeroShowcase() {
         </div>
       </div>
       <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:550ms]">
-        <Layer name="tote" alt="Branded tote bag" />
+        <div className="motion-safe:animate-float">
+          <Layer name="tote" alt="Branded tote bag" />
+        </div>
       </div>
     </div>
   );

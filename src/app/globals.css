@@ -94,6 +94,16 @@ body {
   --animate-swing: swing 4.5s ease-in-out infinite;
 }
 
+@keyframes float {
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
+@theme inline {
+  --animate-float: float 5s ease-in-out infinite;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
