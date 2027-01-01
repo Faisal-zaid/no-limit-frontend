@@ -60,16 +60,6 @@ body {
   --animate-rise-in: rise-in 0.6s ease-out both;
 }
 
-@keyframes sunburst {
-  to {
-    rotate: 1turn;
-  }
-}
-
-@theme inline {
-  --animate-sunburst: sunburst 90s linear infinite;
-}
-
 @keyframes pop-in {
   from {
     opacity: 0;
@@ -112,38 +102,6 @@ body {
 
 @theme inline {
   --animate-float: float 7s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    scale: 0.4;
-    rotate: 0deg;
-  }
-  50% {
-    opacity: 1;
-    scale: 1;
-    rotate: 45deg;
-  }
-}
-
-@theme inline {
-  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
-}
-
-@keyframes shine {
-  0%,
-  65% {
-    translate: -150% 0;
-  }
-  100% {
-    translate: 450% 0;
-  }
-}
-
-@theme inline {
-  --animate-shine: shine 4s ease-in-out infinite;
 }
 
 @keyframes marquee {
