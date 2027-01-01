@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import HomeHeader from "@/components/HomeHeader";
 import HeroShowcase from "@/components/HeroShowcase";
 import { whatsappUrl } from "@/lib/contact";
+import { FEATURES } from "@/lib/features";
 
 const BUTTON =
   "group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border px-7 text-base font-semibold transition sm:w-auto";
@@ -43,7 +44,7 @@ export default function Hero() {
           </p>
 
           {/* BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:480ms]">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:360ms]">
             <Link href="/Services" className={`${BUTTON} border-brand bg-brand text-white shadow-lg shadow-brand/25 hover:bg-brand-deep`}>
               Visit shop
               <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -61,6 +62,15 @@ export default function Hero() {
               Contact us
             </a>
           </div>
+
+          <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-muted split:justify-start motion-safe:animate-rise-in [animation-delay:480ms]">
+            {FEATURES.map(({ Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon size={16} aria-hidden="true" className="text-brand" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* RIGHT COLUMN: HERO IMAGE */}
