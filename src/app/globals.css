@@ -156,6 +156,17 @@ body {
   --animate-marquee: marquee 30s linear infinite;
 }
 
+/* Sections drift in as they scroll into view, where the browser supports it */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 12rem;
+    }
+  }
+}
+
 /* Shared building blocks for every page apart from the poster-style home */
 @layer components {
   .page-container {

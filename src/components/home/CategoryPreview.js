@@ -11,7 +11,7 @@ export default function CategoryPreview() {
   if (!loading && categories.length === 0) return null;
 
   return (
-    <section aria-labelledby="categories-title" className="page-container py-14 sm:py-20">
+    <section aria-labelledby="categories-title" className="reveal page-container py-14 sm:py-20">
       <SectionHeading id="categories-title" eyebrow="Collections" title="What we can brand for you" />
 
       {loading && (

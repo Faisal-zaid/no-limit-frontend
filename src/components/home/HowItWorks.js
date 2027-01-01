@@ -9,7 +9,7 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section aria-labelledby="how-title" className="bg-sand">
-      <div className="page-container py-14 sm:py-20">
+      <div className="reveal page-container py-14 sm:py-20">
         <SectionHeading id="how-title" eyebrow="How it works" title="Ordering in three steps" />
         <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
           {STEPS.map(({ title, text }, index) => (

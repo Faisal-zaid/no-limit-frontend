@@ -9,7 +9,7 @@ const AUDIENCES = [
 
 export default function Audiences() {
   return (
-    <section aria-labelledby="audiences-title" className="page-container py-14 sm:py-20">
+    <section aria-labelledby="audiences-title" className="reveal page-container py-14 sm:py-20">
       <SectionHeading id="audiences-title" eyebrow="Who it is for" title="Built to lead, not follow" />
       <ul className="grid gap-8 md:grid-cols-3">
         {AUDIENCES.map(({ Icon, title, text }) => (
