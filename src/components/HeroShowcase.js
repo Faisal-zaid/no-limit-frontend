@@ -38,7 +38,10 @@ export default function HeroShowcase() {
         />
       </div>
       <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:350ms]">
-        <Layer name="apron" alt="Branded apron" />
+        {/* pivots on the hanger hook */}
+        <div className="origin-[15.9%_10%] motion-safe:animate-swing">
+          <Layer name="apron" alt="Branded apron" />
+        </div>
       </div>
       <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:550ms]">
         <Layer name="tote" alt="Branded tote bag" />

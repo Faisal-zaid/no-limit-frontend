@@ -80,6 +80,20 @@ body {
   --animate-drop-in: drop-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
 }
 
+@keyframes swing {
+  0%,
+  100% {
+    rotate: -1.6deg;
+  }
+  50% {
+    rotate: 1.6deg;
+  }
+}
+
+@theme inline {
+  --animate-swing: swing 4.5s ease-in-out infinite;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
