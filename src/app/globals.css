@@ -136,6 +136,16 @@ body {
   --animate-shine: shine 4s ease-in-out infinite;
 }
 
+@keyframes marquee {
+  to {
+    translate: -100% 0;
+  }
+}
+
+@theme inline {
+  --animate-marquee: marquee 30s linear infinite;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
