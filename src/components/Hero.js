@@ -21,7 +21,7 @@ export default function Hero() {
             height={446}
             sizes="96px"
             preload
-            className="w-16 sm:w-20 lg:w-24 h-auto"
+            className="w-16 sm:w-20 lg:w-24 h-auto justify-self-start"
           />
 
           <p className="justify-self-end sm:justify-self-center text-base lg:text-lg tracking-wide">
