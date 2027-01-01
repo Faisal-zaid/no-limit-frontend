@@ -5,7 +5,7 @@ const LINK = "py-1.5 text-sm text-gray-400 hover:text-purple-400 transition";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-black text-white px-6 py-10">
+    <footer className="w-full bg-black text-white px-6 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-8">
 
         {/* Brand */}
@@ -44,7 +44,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="max-w-6xl mx-auto border-t border-gray-800 mt-8 pt-5">
-        <p className="text-xs text-gray-500 text-center">
+        <p className="text-xs text-gray-400 text-center">
           © {new Date().getFullYear()} No Limit Brands. All rights reserved.
         </p>
       </div>
