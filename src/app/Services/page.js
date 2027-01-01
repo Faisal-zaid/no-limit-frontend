@@ -2,18 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Clock, PenTool, RefreshCw } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import PageHeading from "@/components/PageHeading";
 import QuoteBanner from "@/components/QuoteBanner";
 import { useCategories } from "@/lib/useCategories";
+import { FEATURES } from "@/lib/features";
 import { whatsappUrl } from "@/lib/contact";
-
-const FEATURES = [
-  { Icon: PenTool, label: "Expert designers" },
-  { Icon: RefreshCw, label: "Unlimited revisions" },
-  { Icon: Clock, label: "Fast turnaround" },
-];
 
 export default function Services() {
   const { categories, loading, error } = useCategories();
