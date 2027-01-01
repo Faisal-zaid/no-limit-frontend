@@ -37,7 +37,7 @@ export default function HomeHeader() {
 
         {/* BOTTOM NAV */}
         <nav aria-label="Primary" className="col-span-2 sm:col-start-2">
-          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-2 sm:gap-x-4 lg:gap-x-8 text-sm sm:text-base lg:text-lg tracking-wide">
+          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-1.5 sm:gap-x-4 lg:gap-x-8 text-[0.8125rem] sm:text-base lg:text-lg sm:tracking-wide">
             <li>
               <Link href="/Services" className="inline-block py-2 underline-offset-4 hover:underline">
                 SERVICES
