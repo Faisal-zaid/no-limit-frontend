@@ -1,187 +1,74 @@
 "use client";
 
-import { whatsappUrl } from "@/lib/contact";
-import { useState } from "react";
-import Categorydisplay from "@/components/categorydisplay";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
-import Image from "next/image";
+import PageHeading from "@/components/PageHeading";
+import QuoteBanner from "@/components/QuoteBanner";
+import { useCategories } from "@/lib/useCategories";
+
+const GRID = "grid grid-cols-1 gap-4 min-[26rem]:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4";
 
 export default function CategoriesPage() {
-  const [selectedCategory, setSelectedCategory] = useState(null);
-
-  const consultUrl = whatsappUrl(
-    "Hello No Limit Brands! I would like to consult on your branding services."
-  );
+  const { categories, loading, error } = useCategories();
 
   return (
-    <section className="min-h-screen bg-nolimit-poster">
+    <main className="flex-1">
       <SiteHeader />
 
-      {/* =====================================================
-          INTRO
-          ===================================================== */}
-      <div
-        className="
-        px-4
-        sm:px-6
-        pt-8
-        sm:pt-10
-        text-center
-      "
-      >
-        {/* CATEGORY BADGE */}
-        <button
-          className="
-          inline-flex
-          items-center
-          gap-2
-          border
-          border-purple-700
-          rounded-full
-          px-4
-          py-2
-          bg-purple-600
-          text-white
-        "
-        >
-          <Image
-            src="/images/star.png"
-            alt="Categories"
-            width={20}
-            height={20}
-          />
+      <PageHeading title="Shop by category">
+        Brand identity, vehicle graphics, signage, promotional print, packaging and
+        stationery for startups, SMEs and large organisations across East Africa.
+      </PageHeading>
 
-          <span>Services</span>
-        </button>
-
-        {/* HEADING */}
-        <h2
-          className="
-          font-bold
-          text-xl
-          sm:text-2xl
-          mt-4
-        "
-        >
-          Professional Branding Services
-        </h2>
-
-        {/* DESCRIPTION */}
-        <p
-          className="
-          mt-3
-          text-sm
-          sm:text-base
-          leading-relaxed
-          max-w-4xl
-          mx-auto
-        "
-        >
-          <span className="font-bold">No Limit Brands</span> delivers
-          high-impact branding solutions across{" "}
-          <span className="font-bold">Nairobi, Kenya, and East Africa</span>
-          <br className="hidden sm:block" />
-          specializing in{" "}
-          <span className="font-bold">complete brand identity</span>{" "}
-          development, corporate branding, vehicle wraps and matatu graphics,
-          professional signage, promotional printing, packaging design, and
-          corporate stationery for ambitious startups, SMEs, and enterprise
-          corporations.
-        </p>
-      </div>
-
-      {/* =====================================================
-          CATEGORIES
-          ===================================================== */}
-      <div
-        className="
-        px-4
-        sm:px-6
-        lg:px-8
-        py-8
-      "
-      >
-        <div
-          className="
-          border
-          border-gray-200
-          rounded-xl
-          p-4
-          sm:p-6
-          bg-white
-        "
-        >
-          <Categorydisplay onSelectCategory={setSelectedCategory} />
-        </div>
-
-        {/* =================================================
-            CONTACT
-            ================================================= */}
-        <div
-          className="
-          border
-          border-gray-200
-          rounded-xl
-          p-5
-          sm:p-6
-          bg-white
-          mt-8
-          flex
-          flex-col
-          items-center
-          text-center
-        "
-        >
-          <h2
-            className="
-            font-bold
-            text-lg
-            sm:text-xl
-          "
-          >
-            Ready to Transform Your Brand?
-          </h2>
-
-          <p
-            className="
-            mt-1
-            text-sm
-            sm:text-base
-            text-gray-600
-          "
-          >
-            Contact us for a free consultation
+      <div className="page-container space-y-10 pb-12">
+        {loading ? (
+          <div role="status" aria-label="Loading categories" className={`${GRID} animate-pulse`}>
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="h-72 rounded-2xl bg-line" />
+            ))}
+          </div>
+        ) : categories.length === 0 ? (
+          <p className="card p-8 text-center text-muted">
+            {error
+              ? "We could not load the categories. Please refresh the page and try again."
+              : "No categories have been added yet."}
           </p>
+        ) : (
+          <ul className={GRID}>
+            {categories.map((category) => (
+              <li key={category.id}>
+                <Link
+                  href={`/productspage?category=${category.id}`}
+                  className="card group flex h-full flex-col overflow-hidden transition hover:border-brand hover:shadow-lg"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-brand-soft">
+                    {category.image && (
+                      <img
+                        src={category.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <h2 className="font-semibold text-ink">{category.name}</h2>
+                    {category.description && (
+                      <p className="mt-1 line-clamp-2 text-sm text-muted">{category.description}</p>
+                    )}
+                    <span className="mt-auto flex items-center gap-1 pt-3 text-sm font-semibold text-brand">
+                      View products <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
 
-          <Link
-            href={consultUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex
-              items-center
-              justify-center
-              gap-2
-              mt-4
-              px-6
-              py-3
-              bg-green-600
-              text-white
-              font-semibold
-              rounded-lg
-              shadow-md
-              hover:bg-green-700
-              transition
-              w-full
-              sm:w-auto
-            "
-          >
-            <span className="text-lg">WhatsApp</span>
-            Chat with Us
-          </Link>
-        </div>
+        <QuoteBanner />
       </div>
-    </section>
+    </main>
   );
 }
