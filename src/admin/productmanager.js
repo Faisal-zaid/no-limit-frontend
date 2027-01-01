@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatKsh } from "@/lib/format";
 
 export default function ProductManager() {
   const [products, setProducts] = useState([]);
@@ -493,31 +494,31 @@ export default function ProductManager() {
   // ==============================
 
   return (
-    <section className="p-6">
+    <section className="space-y-10">
 
-      <h1 className="text-3xl font-bold mb-8">
-        Product Manager
+      <h1 className="mb-4 text-xl font-bold text-ink">
+        Add a product
       </h1>
 
       <form
         onSubmit={createProduct}
-        className="max-w-4xl space-y-6"
+        className="card max-w-3xl space-y-5 p-5 sm:p-6"
       >
 
         {/* PRODUCT NAME */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label htmlFor="product-name" className="label">
             Product Name
           </label>
 
-          <input
+          <input id="product-name"
             type="text"
             value={name}
             onChange={(e) =>
               setName(e.target.value)
             }
-            className="border p-2 rounded w-full"
+            className="field"
             required
           />
         </div>
@@ -526,16 +527,16 @@ export default function ProductManager() {
         {/* CATEGORY */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label htmlFor="product-categoryId" className="label">
             Category
           </label>
 
-          <select
+          <select id="product-categoryId"
             value={categoryId}
             onChange={(e) =>
               setCategoryId(e.target.value)
             }
-            className="border p-2 rounded w-full"
+            className="field"
             required
           >
             <option value="">
@@ -559,18 +560,18 @@ export default function ProductManager() {
         {/* PRICE */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label htmlFor="product-basePrice" className="label">
             Base Price
           </label>
 
-          <input
+          <input id="product-basePrice"
             type="number"
             min="0"
             value={basePrice}
             onChange={(e) =>
               setBasePrice(e.target.value)
             }
-            className="border p-2 rounded w-full"
+            className="field"
             required
           />
         </div>
@@ -579,23 +580,23 @@ export default function ProductManager() {
         {/* STOCK */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label htmlFor="product-stock" className="label">
             Stock
           </label>
 
-          <input
+          <input id="product-stock"
             type="number"
             min="0"
             value={stock}
             onChange={(e) =>
               setStock(e.target.value)
             }
-            className="border p-2 rounded w-full"
+            className="field"
             placeholder="e.g. 20"
             required
           />
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-1 text-sm text-muted">
             Number of units currently available.
           </p>
         </div>
@@ -604,16 +605,16 @@ export default function ProductManager() {
         {/* DESCRIPTION */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label htmlFor="product-description" className="label">
             Description
           </label>
 
-          <textarea
+          <textarea id="product-description"
             value={description}
             onChange={(e) =>
               setDescription(e.target.value)
             }
-            className="border p-2 rounded w-full"
+            className="field"
             rows="4"
           />
         </div>
@@ -622,11 +623,13 @@ export default function ProductManager() {
         {/* IMAGE */}
 
         <div>
-          <label className="block font-semibold mb-2">
+          <label className="label">
             Product Image
           </label>
 
           <input
+            aria-label="Product image"
+            className="block w-full text-sm text-muted file:btn file:btn-secondary file:mr-3"
             type="file"
             accept="image/*"
             onChange={(e) =>
@@ -644,18 +647,18 @@ export default function ProductManager() {
         {/* CUSTOMIZATION */}
         {/* ================================= */}
 
-        <div className="border-t pt-6">
+        <div className="border-t border-line pt-5">
 
-          <div className="flex justify-between items-center mb-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-            <h2 className="text-2xl font-bold">
+            <h2 className="font-bold text-ink">
               Product Customization
             </h2>
 
             <button
               type="button"
               onClick={addField}
-              className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700"
+              className="btn btn-secondary"
             >
               + Add Custom Field
             </button>
@@ -665,19 +668,19 @@ export default function ProductManager() {
 
           {/* FIELDS */}
 
-          <div className="space-y-6">
+          <div className="space-y-4">
 
             {fields.map(
               (field, index) => (
 
                 <div
                   key={field.temporaryId}
-                  className="border rounded-xl p-5 bg-gray-50"
+                  className="rounded-xl border border-line bg-surface p-4"
                 >
 
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
 
-                    <h3 className="text-xl font-semibold">
+                    <h3 className="font-semibold text-ink">
                       Custom Field {index + 1}
                     </h3>
 
@@ -688,7 +691,7 @@ export default function ProductManager() {
                           field.temporaryId
                         )
                       }
-                      className="text-red-600"
+                      className="btn btn-danger"
                     >
                       Remove Field
                     </button>
@@ -700,7 +703,7 @@ export default function ProductManager() {
 
                   <div className="mt-4">
 
-                    <label className="block font-semibold mb-2">
+                    <label className="label">
                       Label
                     </label>
 
@@ -715,7 +718,7 @@ export default function ProductManager() {
                           e.target.value
                         )
                       }
-                      className="border p-2 rounded w-full"
+                      className="field"
                     />
 
                   </div>
@@ -725,7 +728,7 @@ export default function ProductManager() {
 
                   <div className="mt-4">
 
-                    <label className="block font-semibold mb-2">
+                    <label className="label">
                       Field Type
                     </label>
 
@@ -740,7 +743,7 @@ export default function ProductManager() {
                           e.target.value
                         )
                       }
-                      className="border p-2 rounded w-full"
+                      className="field"
                     >
 
                       <option value="text">
@@ -803,7 +806,7 @@ export default function ProductManager() {
 
                   <div className="mt-4">
 
-                    <label className="block font-semibold mb-2">
+                    <label className="label">
                       Placeholder
                     </label>
 
@@ -820,7 +823,7 @@ export default function ProductManager() {
                           e.target.value
                         )
                       }
-                      className="border p-2 rounded w-full"
+                      className="field"
                     />
 
                   </div>
@@ -833,7 +836,7 @@ export default function ProductManager() {
 
                     <div className="mt-6 border-t pt-4">
 
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
 
                         <h4 className="font-semibold">
                           Dropdown Options
@@ -846,7 +849,7 @@ export default function ProductManager() {
                               field.temporaryId
                             )
                           }
-                          className="text-purple-600"
+                          className="btn btn-secondary"
                         >
                           + Add Option
                         </button>
@@ -879,7 +882,7 @@ export default function ProductManager() {
                                     e.target.value
                                   )
                                 }
-                                className="border p-2 rounded flex-1"
+                                className="field flex-1"
                               />
 
                               <button
@@ -890,7 +893,7 @@ export default function ProductManager() {
                                     option.temporaryId
                                   )
                                 }
-                                className="text-red-600 px-2"
+                                className="btn btn-danger px-3"
                               >
                                 Remove
                               </button>
@@ -920,7 +923,7 @@ export default function ProductManager() {
 
         <button
           type="submit"
-          className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700"
+          className="btn btn-primary w-full sm:w-auto"
         >
           Create Product
         </button>
@@ -928,64 +931,25 @@ export default function ProductManager() {
       </form>
 
 
-      {/* ================================= */}
-      {/* EXISTING PRODUCTS */}
-      {/* ================================= */}
-
-      <div className="mt-16">
-
-        <h2 className="text-2xl font-bold mb-4">
-          Existing Products
-        </h2>
-
-        <div className="space-y-3">
-
-          {products.map(
-            (product) => (
-
-              <div
-                key={product.id}
-                className="border p-4 rounded-lg"
-              >
-
+      <div>
+        <h2 className="mb-4 text-xl font-bold text-ink">Existing products ({products.length})</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          {products.map((product) => (
+            <li key={product.id} className="card overflow-hidden">
+              <div className="aspect-square bg-brand-soft">
                 {product.image && (
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-40 h-40 object-cover rounded-lg mb-3"
-                  />
+                  <img src={product.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                 )}
-
-
-                <h3 className="font-bold">
-                  {product.name}
-                </h3>
-
-
-                <p>
-                  Price: KSh{" "}
-                  {product.base_price}
-                </p>
-
-
-                <p>
-                  Stock:{" "}
-                  {product.stock}
-                </p>
-
-
-                <p>
-                  Category ID:{" "}
-                  {product.category_id}
-                </p>
-
               </div>
-
-            )
-          )}
-
-        </div>
-
+              <div className="p-3 text-sm text-muted">
+                <h3 className="font-semibold break-words text-ink">{product.name}</h3>
+                <p>{formatKsh(product.base_price)}</p>
+                <p>Stock: {product.stock}</p>
+                <p>{categories.find((category) => category.id === product.category_id)?.name}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
 
     </section>
