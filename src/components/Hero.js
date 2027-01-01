@@ -29,8 +29,8 @@ export default function Hero() {
           </p>
 
           {/* HEADLINE */}
-          <h1 className="mb-5 text-[clamp(2.5rem,1.4rem+4.6vw,4.75rem)] leading-[1.02] font-extrabold tracking-tight text-balance text-brand-deep motion-safe:animate-rise-in [animation-delay:120ms]">
-            No Limit Brands, crafted for{" "}
+          <h1 className="mb-5 text-[clamp(2.25rem,1.4rem+3.6vw,3.75rem)] split:max-lg:text-[2.25rem] leading-[1.02] font-extrabold tracking-tight text-balance text-brand-deep motion-safe:animate-rise-in [animation-delay:120ms]">
+            <span className="block">No Limit Brands,</span> crafted for{" "}
             <span className="bg-[linear-gradient(transparent_68%,rgb(233_168_32/0.45)_68%)] text-brand">
               impact
             </span>
