@@ -1,12 +1,11 @@
 const PRODUCTS = [
   "Roll-up banners",
-  "Teardrop flags",
   "Umbrellas",
-  "Aprons",
-  "Tote bags",
+  "Vehicle stickers",
   "Notebooks",
   "Mugs",
-  "Lanyards",
+  "Pens",
+  
 ];
 
 // The list is rendered twice so the loop has no visible seam.
@@ -20,9 +19,8 @@ export default function ProductTicker() {
           className={`flex min-w-full shrink-0 items-center justify-around motion-safe:animate-marquee group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused] ${duplicate ? "motion-reduce:hidden" : "motion-reduce:flex-wrap"}`}
         >
           {PRODUCTS.map((product) => (
-            <li key={product} className="flex items-center gap-6 px-3 whitespace-nowrap">
+            <li key={product} className="px-6 whitespace-nowrap">
               {product}
-              <span aria-hidden="true" className="text-white">✦</span>
             </li>
           ))}
         </ul>
