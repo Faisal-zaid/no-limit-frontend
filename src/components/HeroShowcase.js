@@ -30,17 +30,17 @@ export default function HeroShowcase() {
       {/* soft floor so the products do not look like they float in space */}
       <div aria-hidden="true" className="absolute inset-x-[2%] bottom-0 h-[16%] rounded-[50%] bg-white/35 blur-xl -z-10" />
 
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 motion-safe:animate-pop-in">
         <Layer
           name="main"
           preload
           alt="Branded merchandise: roll-up banner, flag, umbrella, notebook, mug and lanyards"
         />
       </div>
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:350ms]">
         <Layer name="apron" alt="Branded apron" />
       </div>
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:550ms]">
         <Layer name="tote" alt="Branded tote bag" />
       </div>
     </div>
