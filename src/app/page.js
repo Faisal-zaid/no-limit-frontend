@@ -3,6 +3,7 @@ import ProductTicker from "@/components/ProductTicker";
 import CategoryPreview from "@/components/home/CategoryPreview";
 import HowItWorks from "@/components/home/HowItWorks";
 import Audiences from "@/components/home/Audiences";
+import HomeCta from "@/components/home/HomeCta";
 
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
             <CategoryPreview />
             <HowItWorks />
             <Audiences />
+            <HomeCta />
         </main>
     );
 }
