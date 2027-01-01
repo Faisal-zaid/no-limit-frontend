@@ -223,11 +223,13 @@ body {
     display: none;
   }
 
-  /* Soft daylight version of the poster colours, used behind the home hero */
+  /* The original poster glow, in softer colours */
   .bg-hero-wash {
-    background:
-      radial-gradient(60rem 40rem at 82% 30%, rgb(246 178 107 / 0.55), transparent 70%),
-      radial-gradient(45rem 30rem at 8% 0%, rgb(233 168 32 / 0.22), transparent 70%),
-      linear-gradient(180deg, var(--color-cream), var(--color-sand));
+    background: radial-gradient(
+      circle at 50% 35%,
+      var(--color-cream) 0%,
+      var(--color-sand) 50%,
+      #f8cf98 100%
+    );
   }
 }
