@@ -6,13 +6,21 @@ import SectionHeading from "@/components/home/SectionHeading";
 import { useCategories } from "@/lib/useCategories";
 
 export default function CategoryPreview() {
-  const { categories } = useCategories();
+  const { categories, loading } = useCategories();
 
-  if (categories.length === 0) return null;
+  if (!loading && categories.length === 0) return null;
 
   return (
     <section aria-labelledby="categories-title" className="page-container py-14 sm:py-20">
       <SectionHeading id="categories-title" eyebrow="Collections" title="What we can brand for you" />
+
+      {loading && (
+        <div role="status" aria-label="Loading collections" className="grid animate-pulse grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((item) => (
+            <div key={item} className="h-48 rounded-2xl bg-line sm:h-64" />
+          ))}
+        </div>
+      )}
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
         {categories.slice(0, 4).map((category) => (
