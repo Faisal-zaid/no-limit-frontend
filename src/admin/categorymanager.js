@@ -339,7 +339,7 @@ export default function CategoryManager() {
           onChange={(event) =>
             setImage(event.target.files[0])
           }
-          className="block w-full text-sm text-muted file:btn file:btn-secondary file:mr-3"
+          className="block w-full text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-xl file:border file:border-line file:bg-white file:px-4 file:font-semibold file:text-ink"
         />
 
 
