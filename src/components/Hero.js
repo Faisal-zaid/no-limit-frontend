@@ -64,19 +64,19 @@ export default function Hero() {
       <section className="grid flex-1 content-center items-center gap-8 mt-4 sm:mt-6 split:grid-cols-2 lg:gap-12">
 
         {/* LEFT COLUMN: TEXT & CTA */}
-        <div className={`${londrina.className} [font-synthesis:none] motion-safe:animate-rise-in w-full flex flex-col text-center split:text-left items-center split:items-start`}>
+        <div className={`${londrina.className} [font-synthesis:none] w-full flex flex-col text-center split:text-left items-center split:items-start`}>
 
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
             <h1 className="text-brand [text-shadow:0.035em_0.055em_0_var(--color-brand-deep)] text-[clamp(2.5rem,1.25rem+6.5vw,4.5rem)] lg:text-[clamp(3.5rem,min(1rem+4.8vw,11svh),5.75rem)] leading-[0.95] split:max-lg:text-[clamp(2.25rem,5.5vw,3.5rem)] font-black uppercase">
-              <span className="block text-balance">No Limit Brands</span>{" "}
-              <span className="block text-balance">Crafted for</span>{" "}
-              <span className="block">Impact</span>
+              <span className="block text-balance motion-safe:animate-rise-in">No Limit Brands</span>{" "}
+              <span className="block text-balance motion-safe:animate-rise-in [animation-delay:120ms]">Crafted for</span>{" "}
+              <span className="block motion-safe:animate-rise-in [animation-delay:240ms]">Impact</span>
             </h1>
           </div>
 
           {/* DESCRIPTION */}
-          <div className="text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-normal text-brand-deep max-w-xl text-pretty">
+          <div className="text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-normal text-brand-deep max-w-xl text-pretty motion-safe:animate-rise-in [animation-delay:360ms]">
             <p>
               Delivering custom print and branding experiences that blend
               visual clarity with premium production. Built for brands,
@@ -88,7 +88,7 @@ export default function Hero() {
           </div>
 
           {/* BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:480ms]">
             <Link href="/Services" className={`${BUTTON} bg-brand text-brand-gold hover:bg-brand-deep hover:text-white`}>
               VISIT SHOP
             </Link>
@@ -107,7 +107,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT COLUMN: HERO IMAGE */}
-        <div className="w-full flex justify-center split:justify-end motion-safe:animate-rise-in [animation-delay:150ms]">
+        <div className="w-full flex justify-center split:justify-end">
           <HeroShowcase />
         </div>
 
