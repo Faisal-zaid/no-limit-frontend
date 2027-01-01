@@ -1,95 +1,42 @@
 "use client";
 
-import {
-  useSearchParams,
-  useRouter,
-} from "next/navigation";
-
-import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { useState } from "react";
+import { Search as SearchIcon } from "lucide-react";
 
 export default function SearchBar() {
-  const searchParams = useSearchParams();
+  const query = useSearchParams().get("q") || "";
+  // Remount when the URL changes so the box always matches it.
+  return <SearchForm key={query} initial={query} />;
+}
+
+function SearchForm({ initial }) {
   const router = useRouter();
+  const [searchTerm, setSearchTerm] = useState(initial);
 
-  const [searchTerm, setSearchTerm] = useState(
-    searchParams.get("q") || ""
-  );
-
-  useEffect(() => {
-    setSearchTerm(searchParams.get("q") || "");
-  }, [searchParams]);
-
-  function handleSearch() {
+  function handleSubmit(event) {
+    event.preventDefault();
     const term = searchTerm.trim();
-
-    if (term) {
-      router.push(
-        `/productspage?q=${encodeURIComponent(term)}`
-      );
-    } else {
-      router.push("/productspage");
-    }
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
+    router.push(term ? `/productspage?q=${encodeURIComponent(term)}` : "/productspage");
   }
 
   return (
-    <div
-      className="
-        relative
-        w-full
-        max-w-md
-        flex
-        border-2
-        border-black
-        rounded-lg
-        overflow-hidden
-      "
-    >
+    <form role="search" onSubmit={handleSubmit} className="relative w-full">
       <input
-        type="text"
-        placeholder="Search product..."
+        type="search"
+        aria-label="Search products"
+        placeholder="Search products"
         value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        onKeyDown={handleKeyDown}
-        className="
-          w-full
-          min-w-0
-          px-3
-          py-2
-          sm:px-4
-          text-sm
-          sm:text-base
-          text-black
-          bg-white
-          focus:outline-none
-        "
+        onChange={(event) => setSearchTerm(event.target.value)}
+        className="field pr-12"
       />
-
       <button
-        onClick={handleSearch}
-        className="
-          shrink-0
-          px-3
-          sm:px-5
-          bg-purple-600
-          text-white
-          border-l-2
-          border-black
-          hover:bg-white
-          hover:text-purple-600
-          cursor-pointer
-          text-sm
-          sm:text-base
-          transition-colors
-        "
+        type="submit"
+        aria-label="Search"
+        className="absolute inset-y-0 right-0 flex w-11 cursor-pointer items-center justify-center rounded-r-xl text-muted hover:text-brand"
       >
-        Search
+        <SearchIcon size={18} aria-hidden="true" />
       </button>
-    </div>
+    </form>
   );
 }
