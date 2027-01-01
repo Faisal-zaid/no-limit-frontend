@@ -69,14 +69,12 @@ export default function HeroShowcase() {
 
   return (
     <div ref={ref} className="relative isolate aspect-[1079/976] w-full max-w-[min(26rem,83svh)] sm:max-w-[min(32rem,83svh)] lg:max-w-[min(36rem,83svh)]">
-      {/* slow poster sunburst */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-[12%] -z-20 rounded-full bg-[repeating-conic-gradient(rgb(255_255_255/0.22)_0deg_7deg,transparent_7deg_20deg)] [mask-image:radial-gradient(closest-side,black_35%,transparent)] motion-safe:animate-sunburst"
-      />
+      {/* quiet halo that lifts the products off the background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-[4%] -z-20 rounded-full bg-[radial-gradient(closest-side,white_45%,rgb(255_255_255/0.5)_70%,transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -inset-[3%] -z-20 rounded-full border border-honey/30" />
 
       {/* soft floor so the products do not look like they float in space */}
-      <div aria-hidden="true" className="absolute inset-x-[2%] bottom-0 h-[16%] rounded-[50%] bg-white/35 blur-xl -z-10" />
+      <div aria-hidden="true" className="absolute inset-x-[2%] bottom-0 h-[16%] rounded-[50%] bg-brand-deep/10 blur-2xl -z-10" />
 
       <div className="absolute inset-0" style={depth(6)}>
         <div className="absolute inset-0 motion-safe:animate-pop-in">
