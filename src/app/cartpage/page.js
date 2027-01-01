@@ -1,156 +1,25 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useCart } from "@/context/CartContext";
 import { useCallback, useEffect, useState } from "react";
-
-// imports for react hook form and zod
-
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleCheck, CircleAlert, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import PageHeading from "@/components/PageHeading";
+import OrderList from "@/components/OrderList";
+import { useCart, dataURLToFile } from "@/context/CartContext";
+import { errorMessage, formatKsh } from "@/lib/format";
 
-// =====================================================
-// CUSTOM VALUE PREVIEW
-// =====================================================
-
-function CustomValuePreview({ value }) {
-  // ===================================================
-  // NEW IMAGE OBJECT
-  // ===================================================
-
-  if (
-    value &&
-    typeof value === "object" &&
-    value.type === "image" &&
-    value.dataUrl
-  ) {
+// Uploaded images are stored in the cart as { type: "image", dataUrl, name }.
+function CustomValue({ value }) {
+  if (value?.type === "image" && value.dataUrl) {
     return (
-      <div className="mt-2">
-        <img
-          src={value.dataUrl}
-          alt={value.name || "Custom uploaded image"}
-          className="w-40 h-40 object-cover rounded-lg border border-gray-300"
-        />
-
-        <p className="text-purple-600 text-xs mt-2">
-          📎 {value.name || "Uploaded image"}
-        </p>
-      </div>
+      <img src={value.dataUrl} alt={value.name || "Your upload"} className="h-16 w-16 rounded-lg border border-line object-cover" />
     );
   }
-
-  // ===================================================
-  // OLD FILE OBJECT
-  // ===================================================
-
-  if (value instanceof File) {
-    return <FilePreview file={value} />;
-  }
-
-  // ===================================================
-  // NORMAL IMAGE URL
-  // ===================================================
-
-  if (
-    typeof value === "string" &&
-    (value.startsWith("http://") || value.startsWith("https://"))
-  ) {
-    return (
-      <div className="mt-2">
-        <img
-          src={value}
-          alt="Custom upload"
-          className="w-40 h-40 object-cover rounded-lg border border-gray-300"
-        />
-
-        <a
-          href={value}
-          target="_blank"
-          rel="noreferrer"
-          className="block text-purple-600 underline text-xs mt-2"
-        >
-          View full image
-        </a>
-      </div>
-    );
-  }
-
-  // ===================================================
-  // DATA URL
-  // ===================================================
-
-  if (typeof value === "string" && value.startsWith("data:image/")) {
-    return (
-      <div className="mt-2">
-        <img
-          src={value}
-          alt="Custom upload"
-          className="w-40 h-40 object-cover rounded-lg border border-gray-300"
-        />
-      </div>
-    );
-  }
-
-  // ===================================================
-  // NORMAL VALUE
-  // ===================================================
-
-  return <span>{String(value)}</span>;
-}
-
-// =====================================================
-// FILE PREVIEW
-// =====================================================
-
-function FilePreview({ file }) {
-  const [previewUrl, setPreviewUrl] = useState(null);
-
-  useEffect(() => {
-    if (!(file instanceof File)) {
-      setPreviewUrl(null);
-      return;
-    }
-
-    const url = URL.createObjectURL(file);
-
-    setPreviewUrl(url);
-
-    return () => {
-      URL.revokeObjectURL(url);
-    };
-  }, [file]);
-
-  if (!previewUrl) {
-    return <span className="text-gray-500">Unable to preview image</span>;
-  }
-
-  return (
-    <div className="mt-2">
-      <img
-        src={previewUrl}
-        alt={file.name}
-        className="w-40 h-40 object-cover rounded-lg border border-gray-300"
-      />
-
-      <p className="text-purple-600 text-xs mt-2">📎 {file.name}</p>
-    </div>
-  );
-}
-
-// =====================================================
-// CONVERT DATA URL BACK TO FILE
-// =====================================================
-
-async function dataURLToFile(dataUrl, fileName, mimeType) {
-  const response = await fetch(dataUrl);
-
-  const blob = await response.blob();
-
-  return new File([blob], fileName || "uploaded-image", {
-    type: mimeType || blob.type || "image/jpeg",
-  });
+  return <span className="break-words">{String(value)}</span>;
 }
 
 const checkoutSchema = z.object({
@@ -183,9 +52,16 @@ const checkoutSchema = z.object({
 // CART PAGE
 // =====================================================
 
+const CHECKOUT_FIELDS = [
+  { name: "customerName", label: "Full name", type: "text", autoComplete: "name", placeholder: "Jane Wanjiru" },
+  { name: "customerEmail", label: "Email address", type: "email", autoComplete: "email", placeholder: "jane@example.com" },
+  { name: "customerPhone", label: "M-Pesa phone number", type: "tel", inputMode: "numeric", autoComplete: "tel-national", placeholder: "0712345678", hint: "The payment prompt will be sent to this number." },
+];
+
 export default function CartPage() {
   const {
     cart,
+    cartLoaded,
     removeFromCart,
     increaseQuantity,
     decreaseQuantity,
@@ -228,6 +104,7 @@ export default function CartPage() {
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState("");
+  const [signedOut, setSignedOut] = useState(false);
 
   const fetchMyOrders = useCallback(async () => {
       try {
@@ -241,6 +118,11 @@ export default function CartPage() {
             credentials: "include",
           },
         );
+
+        if (response.status === 401) {
+          setSignedOut(true);
+          return;
+        }
 
         const data = await response.json();
 
@@ -393,10 +275,6 @@ export default function CartPage() {
       const customerName = formData.customerName;
       const customerEmail = formData.customerEmail;
       const customerPhone = formData.customerPhone;
-
-      // your existing checkout code continues here...
-
-      setIsSubmitting(true);
 
       setPaymentStatus(null);
       setPaymentMessage("");
@@ -576,7 +454,7 @@ export default function CartPage() {
       // =================================================
 
       if (!checkoutResponse.ok) {
-        throw new Error(checkoutData.detail || "Checkout failed.");
+        throw new Error(errorMessage(checkoutData, "Checkout failed. Please sign in and try again."));
       }
 
       const orderId = checkoutData.order_id;
@@ -622,7 +500,7 @@ export default function CartPage() {
       // =================================================
 
       if (!mpesaResponse.ok) {
-        throw new Error(mpesaData.detail || "Could not start M-Pesa payment.");
+        throw new Error(errorMessage(mpesaData, "Could not start M-Pesa payment."));
       }
 
       // =================================================
@@ -649,521 +527,172 @@ export default function CartPage() {
     }
   }
 
-  // =====================================================
-  // UI
-  // =====================================================
+  function resetPayment() {
+    setPaymentStatus(null);
+    setCurrentOrderId(null);
+    setPaymentMessage("");
+    setMpesaReceipt(null);
+  }
+
+  const waiting = paymentStatus === "Pending" || paymentStatus === "Sending";
 
   return (
-    <section className="min-h-screen bg-gray-50 pb-12">
-      {/* ================================================= */}
-      {/* HEADER */}
-      {/* ================================================= */}
+    <main className="flex-1">
+      <SiteHeader />
+      <PageHeading title="Your cart" />
 
-      <div className="bg-white shadow-sm border-b">
-        <div className="flex items-center justify-between px-[5%] py-4 max-w-7xl mx-auto">
-          <Link href="/productspage">
-            <Image
-              src="/images/nolimit-logo.png"
-              alt="No Limit"
-              width={77}
-              height={75}
-              className="h-auto w-auto"
-            />
-          </Link>
-
-          <h1 className="text-2xl font-bold text-gray-800">Your Cart</h1>
-
-          <Link
-            href="/productspage"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
-          >
-            Continue Shopping
-          </Link>
-        </div>
-      </div>
-
-      {/* ================================================= */}
-      {/* CONTENT */}
-      {/* ================================================= */}
-
-      <div className="max-w-7xl mx-auto p-6 mt-6">
-        {cart.length === 0 && !paymentStatus ? (
-          /* ============================================= */
-          /* EMPTY CART */
-          /* ============================================= */
-
-          <div className="bg-white rounded-xl shadow-sm border p-12 text-center max-w-md mx-auto">
-            <div className="flex justify-center mb-5">
-              <Image
-                src="/images/Cart--Streamline-Platinum.png"
-                alt="Empty cart"
-                width={70}
-                height={70}
-              />
-            </div>
-
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">
-              Your cart is empty
-            </h2>
-
-            <p className="text-gray-500 mb-6">
-              You haven't added any custom items to your cart yet.
-            </p>
-
-            <Link
-              href="/productspage"
-              className="inline-block bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition"
-            >
-              Start Shopping
-            </Link>
+      <div className="page-container space-y-12 pb-12">
+        {!cartLoaded ? (
+          <p role="status" className="text-muted">Loading your cart…</p>
+        ) : cart.length === 0 && !paymentStatus ? (
+          <div className="card mx-auto max-w-md p-8 text-center sm:p-10">
+            <ShoppingCart size={40} className="mx-auto text-brand" aria-hidden="true" />
+            <h2 className="mt-4 text-xl font-bold text-ink">Your cart is empty</h2>
+            <p className="mt-2 text-muted">Find something to brand and it will show up here.</p>
+            <Link href="/productspage" className="btn btn-primary mt-6">Browse products</Link>
           </div>
         ) : (
-          /* ============================================= */
-          /* ACTIVE CART */
-          /* ============================================= */
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* =========================================== */}
-            {/* CART ITEMS */}
-            {/* =========================================== */}
-
-            <div className="lg:col-span-2 space-y-4">
-              <div className="flex justify-between items-center mb-2">
-                <h2 className="text-xl font-bold text-gray-800">
-                  Items ({cart.length})
-                </h2>
-
-                <button
-                  onClick={clearCart}
-                  disabled={isSubmitting}
-                  className="text-sm text-red-500 hover:text-red-700 disabled:text-gray-400 font-medium"
-                >
-                  Clear Cart
-                </button>
-              </div>
-
-              {cart.map((item) => (
-                <div
-                  key={item.cart_id}
-                  className="bg-white rounded-xl shadow-sm border border-gray-200 p-5"
-                >
-                  <div className="flex gap-5">
-                    {/* PRODUCT IMAGE */}
-
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-24 h-24 object-cover rounded-lg border flex-shrink-0"
-                      />
-                    )}
-
-                    {/* DETAILS */}
-
-                    <div className="flex-1">
-                      <div className="flex justify-between items-start gap-4">
-                        <div>
-                          <h3 className="text-lg font-bold text-gray-900">
-                            {item.name}
-                          </h3>
-
-                          <p className="text-purple-600 font-semibold mt-1">
-                            KSh {item.base_price}
-                          </p>
-                        </div>
-
-                        <button
-                          onClick={() => removeFromCart(item.cart_id)}
-                          disabled={isSubmitting}
-                          className="text-red-500 hover:text-red-700 disabled:text-gray-400 text-sm font-medium"
-                        >
-                          Remove
-                        </button>
-                      </div>
-
-                      {/* ================================= */}
-                      {/* CUSTOMIZATIONS */}
-                      {/* ================================= */}
-
-                      {item.custom_values &&
-                        Object.keys(item.custom_values).length > 0 && (
-                          <div className="mt-4 bg-gray-50 rounded-lg p-4">
-                            <p className="font-semibold text-xs text-gray-500 uppercase tracking-wider mb-3">
-                              Customizations
-                            </p>
-
-                            <div className="space-y-4">
-                              {Object.entries(item.custom_values).map(
-                                ([fieldId, value]) => (
-                                  <div
-                                    key={fieldId}
-                                    className="text-sm text-gray-600"
-                                  >
-                                    <p className="font-medium">
-                                      Field #{fieldId}
-                                    </p>
-
-                                    <div className="mt-1 text-gray-800">
-                                      <CustomValuePreview value={value} />
-                                    </div>
-                                  </div>
-                                ),
-                              )}
-                            </div>
-                          </div>
-                        )}
-
-                      {/* ================================= */}
-                      {/* QUANTITY */}
-                      {/* ================================= */}
-
-                      <div className="flex items-center gap-3 mt-4">
-                        <span className="text-sm font-medium text-gray-700">
-                          Quantity:
-                        </span>
-
-                        <div className="flex items-center border rounded-lg overflow-hidden bg-gray-50">
-                          <button
-                            onClick={() => decreaseQuantity(item.cart_id)}
-                            disabled={isSubmitting}
-                            className="px-3 py-1 hover:bg-gray-200 disabled:bg-gray-100 text-gray-600 font-bold"
-                          >
-                            -
-                          </button>
-
-                          <span className="px-4 py-1 text-sm font-semibold text-gray-800">
-                            {item.quantity}
-                          </span>
-
-                          <button
-                            onClick={() => increaseQuantity(item.cart_id)}
-                            disabled={isSubmitting}
-                            className="px-3 py-1 hover:bg-gray-200 disabled:bg-gray-100 text-gray-600 font-bold"
-                          >
-                            +
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* =========================================== */}
-            {/* CHECKOUT */}
-            {/* =========================================== */}
-
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-fit sticky top-6">
-              {/* ========================================= */}
-              {/* PAYMENT SUCCESS */}
-              {/* ========================================= */}
-
-              {paymentStatus === "Paid" ? (
-                <div className="text-center py-6">
-                  <div className="text-5xl mb-4">✓</div>
-
-                  <h2 className="text-2xl font-bold text-green-600">
-                    Payment Successful
+          <div className="grid items-start gap-6 lg:grid-cols-[1fr_24rem]">
+            {cart.length > 0 && (
+              <section aria-label="Items in your cart" className="min-w-0 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-bold text-ink">
+                    {cart.length} {cart.length === 1 ? "item" : "items"}
                   </h2>
-
-                  <p className="text-gray-600 mt-3">
-                    Your order has been received and is now being processed.
-                  </p>
-
-                  {currentOrderId && (
-                    <p className="text-sm text-gray-500 mt-4">
-                      Order #{currentOrderId}
-                    </p>
-                  )}
-
-                  {mpesaReceipt && (
-                    <p className="text-sm text-gray-500 mt-1">
-                      M-Pesa Receipt:{" "}
-                      <span className="font-semibold">{mpesaReceipt}</span>
-                    </p>
-                  )}
-
-                  <Link
-                    href="/productspage"
-                    className="inline-block mt-6 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition"
-                  >
-                    Continue Shopping
-                  </Link>
-                </div>
-              ) : paymentStatus === "Pending" || paymentStatus === "Sending" ? (
-                /* ======================================= */
-                /* WAITING FOR PAYMENT */
-                /* ======================================= */
-
-                <div className="text-center py-6">
-                  <div className="text-5xl mb-4"></div>
-
-                  <h2 className="text-2xl font-bold text-gray-800">
-                    M-Pesa Payment
-                  </h2>
-
-                  <p className="text-purple-600 font-semibold mt-3">
-                    {paymentMessage}
-                  </p>
-
-                  <div className="mt-6">
-                    <div className="animate-spin rounded-full h-10 w-10 border-4 border-gray-200 border-t-purple-600 mx-auto"></div>
-                  </div>
-
-                  <p className="text-sm text-gray-500 mt-5">
-                    Please don't close this page while we wait for confirmation.
-                  </p>
-
-                  {currentOrderId && (
-                    <p className="text-xs text-gray-400 mt-4">
-                      Order #{currentOrderId}
-                    </p>
-                  )}
-                </div>
-              ) : paymentStatus === "Failed" || paymentStatus === "Timeout" ? (
-                /* ======================================= */
-                /* PAYMENT FAILED */
-                /* ======================================= */
-
-                <div className="text-center py-6">
-                  <div className="text-5xl mb-4">
-                    {paymentStatus === "Timeout" ? "" : ""}
-                  </div>
-
-                  <h2 className="text-2xl font-bold text-red-600">
-                    {paymentStatus === "Timeout"
-                      ? "Payment Not Confirmed"
-                      : "Payment Failed"}
-                  </h2>
-
-                  <p className="text-gray-600 mt-3">{paymentMessage}</p>
-
                   <button
-                    onClick={() => {
-                      setPaymentStatus(null);
-                      setCurrentOrderId(null);
-                      setPaymentMessage("");
-                      setMpesaReceipt(null);
-                    }}
-                    className="mt-6 w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition"
+                    type="button"
+                    onClick={() => window.confirm("Remove everything from your cart?") && clearCart()}
+                    disabled={isSubmitting}
+                    className="btn btn-danger"
                   >
-                    Try Again
+                    Clear cart
                   </button>
                 </div>
-              ) : (
-                /* ======================================= */
-                /* NORMAL CHECKOUT */
-                /* ======================================= */
 
-                <>
-                  <h2 className="text-xl font-bold text-gray-800 mb-4">
-                    Order Summary
-                  </h2>
-
-                  <form
-                    onSubmit={handleSubmit(placeOrder)}
-                    className="space-y-4"
-                  >
-                    {/* NAME */}
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Full Name
-                      </label>
-
-                      <input
-                        type="text"
-                        placeholder="John Doe"
-                        disabled={isSubmitting}
-                        {...register("customerName")}
-                        className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
-                      />
-
-                      {errors.customerName && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.customerName.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* EMAIL */}
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Email Address
-                      </label>
-
-                      <input
-                        type="email"
-                        placeholder="john@example.com"
-                        disabled={isSubmitting}
-                        {...register("customerEmail")}
-                        className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
-                      />
-
-                      {errors.customerEmail && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.customerEmail.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* PHONE */}
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        M-Pesa Phone Number
-                      </label>
-
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        placeholder="0712345678"
-                        disabled={isSubmitting}
-                        {...register("customerPhone")}
-                        className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
-                      />
-
-                      {errors.customerPhone && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.customerPhone.message}
-                        </p>
-                      )}
-
-                      <p className="text-xs text-gray-500 mt-1">
-                        Enter a Kenyan number e.g. 0712345678.
-                      </p>
-
-                      <p className="text-xs text-gray-500 mt-1">
-                        You'll receive the M-Pesa payment prompt on this number.
-                      </p>
-                    </div>
-
-                    {/* TOTAL */}
-
-                    <div className="border-t pt-4 mt-4">
-                      <div className="flex justify-between text-base font-bold text-gray-900">
-                        <span>Total Amount</span>
-
-                        <span className="text-purple-600">KSh {cartTotal}</span>
+                <ul className="space-y-4">
+                  {cart.map((item) => (
+                    <li key={item.cart_id} className="card p-4 sm:p-5">
+                      <div className="flex gap-4">
+                        {item.image && (
+                          <img src={item.image} alt="" className="h-20 w-20 shrink-0 rounded-xl bg-brand-soft object-cover sm:h-28 sm:w-28" />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-bold break-words text-ink">{item.name}</h3>
+                          <p className="text-sm text-muted">{formatKsh(item.base_price)} each</p>
+                          <p className="mt-1 font-semibold text-ink">{formatKsh(item.base_price * item.quantity)}</p>
+                        </div>
                       </div>
+
+                      {Object.keys(item.custom_values || {}).length > 0 && (
+                        <dl className="mt-4 space-y-2 rounded-xl bg-surface p-4 text-sm">
+                          {Object.entries(item.custom_values).map(([fieldId, value]) => (
+                            <div key={fieldId} className="flex flex-wrap gap-x-2">
+                              <dt className="text-muted">{item.custom_labels?.[fieldId] || "Customisation"}:</dt>
+                              <dd className="min-w-0 font-medium text-ink"><CustomValue value={value} /></dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+
+                      <div className="mt-4 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                          <button type="button" aria-label={`Decrease quantity of ${item.name}`} onClick={() => decreaseQuantity(item.cart_id)} disabled={isSubmitting || item.quantity <= 1} className="btn btn-secondary w-11 px-0">
+                            <Minus size={16} aria-hidden="true" />
+                          </button>
+                          <span className="min-w-8 text-center font-semibold text-ink">{item.quantity}</span>
+                          <button type="button" aria-label={`Increase quantity of ${item.name}`} onClick={() => increaseQuantity(item.cart_id)} disabled={isSubmitting} className="btn btn-secondary w-11 px-0">
+                            <Plus size={16} aria-hidden="true" />
+                          </button>
+                        </div>
+                        <button type="button" aria-label={`Remove ${item.name}`} onClick={() => removeFromCart(item.cart_id)} disabled={isSubmitting} className="btn btn-danger px-3">
+                          <Trash2 size={16} aria-hidden="true" />
+                          <span className="hidden sm:inline">Remove</span>
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section aria-label="Checkout" className="card p-5 sm:p-6 lg:sticky lg:top-6 lg:col-start-2">
+              {paymentStatus === "Paid" ? (
+                <div role="status" className="py-4 text-center">
+                  <CircleCheck size={48} className="mx-auto text-green-600" aria-hidden="true" />
+                  <h2 className="mt-3 text-xl font-bold text-ink">Payment successful</h2>
+                  <p className="mt-2 text-muted">Your order has been received and is being processed.</p>
+                  {currentOrderId && <p className="mt-4 text-sm text-muted">Order #{currentOrderId}</p>}
+                  {mpesaReceipt && (
+                    <p className="text-sm text-muted">M-Pesa receipt: <span className="font-semibold">{mpesaReceipt}</span></p>
+                  )}
+                  <Link href="/productspage" className="btn btn-primary mt-6">Continue shopping</Link>
+                </div>
+              ) : waiting ? (
+                <div role="status" className="py-4 text-center">
+                  <div aria-hidden="true" className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brand" />
+                  <h2 className="mt-4 text-xl font-bold text-ink">Check your phone</h2>
+                  <p className="mt-2 font-medium text-brand">{paymentMessage}</p>
+                  <p className="mt-4 text-sm text-muted">Please keep this page open while we wait for confirmation.</p>
+                  {currentOrderId && <p className="mt-3 text-xs text-muted">Order #{currentOrderId}</p>}
+                </div>
+              ) : paymentStatus === "Failed" || paymentStatus === "Timeout" ? (
+                <div role="alert" className="py-4 text-center">
+                  <CircleAlert size={48} className="mx-auto text-red-600" aria-hidden="true" />
+                  <h2 className="mt-3 text-xl font-bold text-ink">
+                    {paymentStatus === "Timeout" ? "Payment not confirmed" : "Payment failed"}
+                  </h2>
+                  <p className="mt-2 text-muted">{paymentMessage}</p>
+                  <button type="button" onClick={resetPayment} className="btn btn-primary mt-6 w-full">Try again</button>
+                </div>
+              ) : (
+                <>
+                  <h2 className="mb-4 text-lg font-bold text-ink">Checkout</h2>
+                  <form onSubmit={handleSubmit(placeOrder)} noValidate className="space-y-4">
+                    {CHECKOUT_FIELDS.map(({ name, label, hint, ...input }) => (
+                      <div key={name}>
+                        <label htmlFor={name} className="label">{label}</label>
+                        <input id={name} {...input} {...register(name)} disabled={isSubmitting} aria-invalid={Boolean(errors[name])} className="field" />
+                        {errors[name] ? (
+                          <p className="mt-1 text-sm text-red-600">{errors[name].message}</p>
+                        ) : (
+                          hint && <p className="mt-1 text-xs text-muted">{hint}</p>
+                        )}
+                      </div>
+                    ))}
+
+                    <div className="flex justify-between border-t border-line pt-4 text-lg font-bold text-ink">
+                      <span>Total</span>
+                      <span>{formatKsh(cartTotal)}</span>
                     </div>
 
-                    {/* SUBMIT */}
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full mt-4 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-300 text-white font-semibold py-3 rounded-lg transition"
-                    >
-                      {isSubmitting
-                        ? "Starting M-Pesa Payment..."
-                        : "Pay with M-Pesa"}
+                    <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full">
+                      {isSubmitting ? "Starting M-Pesa payment…" : "Pay with M-Pesa"}
                     </button>
                   </form>
                 </>
               )}
-            </div>
+            </section>
           </div>
         )}
-        {/* ================================================= */}
-{/* MY ORDERS */}
-{/* ================================================= */}
 
-<div className="mt-12">
-  <h2 className="text-2xl font-bold text-gray-800 mb-5">
-    My Orders
-  </h2>
-
-  {ordersLoading ? (
-    <div className="bg-white rounded-xl shadow-sm border p-6">
-      <p className="text-gray-500">
-        Loading your orders...
-      </p>
-    </div>
-  ) : ordersError ? (
-    <div className="bg-white rounded-xl shadow-sm border p-6">
-      <p className="text-red-500">
-        {ordersError}
-      </p>
-    </div>
-  ) : orders.length === 0 ? (
-    <div className="bg-white rounded-xl shadow-sm border p-6">
-      <p className="text-gray-500">
-        You haven't placed any orders yet.
-      </p>
-    </div>
-  ) : (
-    <div className="space-y-4">
-      {orders.map((order) => (
-        <div
-          key={order.id}
-          className="bg-white rounded-xl shadow-sm border p-5"
-        >
-          <div className="flex justify-between items-start">
-            <div>
-              <h3 className="font-bold text-gray-800">
-                Order #{order.id}
-              </h3>
-
-              <p className="text-sm text-gray-500 mt-1">
-                {new Date(order.created_at).toLocaleDateString()}
-              </p>
+        <section>
+          <h2 className="mb-4 text-xl font-bold text-ink">My orders</h2>
+          {ordersLoading ? (
+            <p className="text-muted">Loading your orders…</p>
+          ) : signedOut ? (
+            <div className="card flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-muted">Sign in to check out and see your past orders.</p>
+              <Link href="/login" className="btn btn-secondary">Sign in</Link>
             </div>
-
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                order.status === "Completed"
-                  ? "bg-green-100 text-green-700"
-                  : order.status === "Cancelled"
-                  ? "bg-red-100 text-red-700"
-                  : order.status === "Processing"
-                  ? "bg-blue-100 text-blue-700"
-                  : "bg-yellow-100 text-yellow-700"
-              }`}
-            >
-              {order.status}
-            </span>
-          </div>
-
-          <div className="border-t mt-4 pt-4 flex justify-between">
-            <span className="text-gray-600">
-              Total
-            </span>
-
-            <span className="font-bold text-purple-600">
-              KSh {order.total_price}
-            </span>
-          </div>
-
-          <div className="mt-2 flex justify-between text-sm">
-            <span className="text-gray-500">
-              Payment
-            </span>
-
-            <span className="font-medium">
-              {order.payment_status}
-            </span>
-          </div>
-
-          {order.mpesa_receipt_number && (
-            <div className="mt-2 flex justify-between text-sm">
-              <span className="text-gray-500">
-                M-Pesa Receipt
-              </span>
-
-              <span className="font-medium">
-                {order.mpesa_receipt_number}
-              </span>
-            </div>
+          ) : ordersError ? (
+            <p className="alert-error">{ordersError}</p>
+          ) : orders.length === 0 ? (
+            <p className="card p-5 text-muted">You haven&apos;t placed any orders yet.</p>
+          ) : (
+            <OrderList orders={orders} />
           )}
-        </div>
-      ))}
-    </div>
-  )}
-</div>
+        </section>
       </div>
-    </section>
+    </main>
   );
 }
