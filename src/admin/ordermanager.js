@@ -2,6 +2,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatKsh } from "@/lib/format";
+import { statusClass } from "@/components/OrderList";
 
 export default function OrderManager() {
   const [orders, setOrders] = useState([]);
@@ -27,6 +29,14 @@ export default function OrderManager() {
   // =====================================================
   // FETCH ORDERS WHEN COMPONENT LOADS
   // =====================================================
+
+  // Escape closes the open order
+  useEffect(() => {
+    if (!selectedOrder) return;
+    const onKey = (event) => event.key === "Escape" && closeOrder();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedOrder]);
 
   useEffect(() => {
     fetchOrders();
@@ -318,25 +328,6 @@ export default function OrderManager() {
   // STATUS COLOR
   // =====================================================
 
-  function getStatusClass(status) {
-    if (status === "Pending") {
-      return "bg-yellow-100 text-yellow-700";
-    }
-
-    if (status === "Processing") {
-      return "bg-blue-100 text-blue-700";
-    }
-
-    if (status === "Completed") {
-      return "bg-green-100 text-green-700";
-    }
-
-    if (status === "Cancelled") {
-      return "bg-red-100 text-red-700";
-    }
-
-    return "bg-gray-100 text-gray-700";
-  }
 
   // =====================================================
   // CURRENT ORDERS TO DISPLAY
@@ -388,7 +379,7 @@ export default function OrderManager() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl p-6 shadow">
+      <div className="card p-6 text-muted">
         Loading orders...
       </div>
     );
@@ -400,7 +391,7 @@ export default function OrderManager() {
 
   return (
     <>
-      <section className="bg-white rounded-xl shadow p-6">
+      <section className="card p-4 sm:p-6">
 
         {/* =================================================
             HEADER
@@ -409,26 +400,18 @@ export default function OrderManager() {
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
 
           <div>
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-xl font-bold text-ink">
               Orders
             </h2>
 
-            <p className="text-gray-500 mt-1">
+            <p className="mt-1 text-sm text-muted">
               Manage customer orders and track their progress.
             </p>
           </div>
 
           <button
             onClick={refreshOrders}
-            className="
-              bg-purple-600
-              hover:bg-purple-700
-              text-white
-              px-4
-              py-2
-              rounded-lg
-              transition
-            "
+            className="btn btn-secondary"
           >
             Refresh
           </button>
@@ -439,26 +422,15 @@ export default function OrderManager() {
             TABS
         ================================================= */}
 
-        <div className="flex gap-2 border-b mb-6">
+        <div className="scrollbar-hide mb-6 flex gap-2 overflow-x-auto p-1">
 
           <button
             onClick={() => {
               setActiveTab("active");
               setSearchTerm("");
             }}
-            className={`
-              px-5
-              py-3
-              font-semibold
-              border-b-2
-              transition
-
-              ${
-                activeTab === "active"
-                  ? "border-purple-600 text-purple-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
-              }
-            `}
+            aria-current={activeTab === "active" ? "true" : undefined}
+            className="chip"
           >
             Active Orders ({orders.length})
           </button>
@@ -468,19 +440,8 @@ export default function OrderManager() {
               setActiveTab("history");
               setSearchTerm("");
             }}
-            className={`
-              px-5
-              py-3
-              font-semibold
-              border-b-2
-              transition
-
-              ${
-                activeTab === "history"
-                  ? "border-purple-600 text-purple-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
-              }
-            `}
+            aria-current={activeTab === "history" ? "true" : undefined}
+            className="chip"
           >
             Order History ({historyOrders.length})
           </button>
@@ -499,75 +460,25 @@ export default function OrderManager() {
 
     <div className="relative flex-1">
 
-      <div
-        className="
-          absolute
-          left-4
-          top-1/2
-          -translate-y-1/2
-          text-gray-400
-        "
-      >
-        🔍
-      </div>
-
       <input
-        type="text"
+        type="search"
         value={searchTerm}
         onChange={(event) =>
           setSearchTerm(event.target.value)
         }
-        placeholder="Enter customer name or phone number..."
-        className="
-          w-full
-          border
-          border-gray-300
-          rounded-lg
-          pl-11
-          pr-4
-          py-3
-          focus:outline-none
-          focus:ring-2
-          focus:ring-purple-500
-          focus:border-purple-500
-        "
+        aria-label="Search orders"
+        placeholder="Customer name or phone number"
+        className="field"
       />
 
     </div>
-
-    {/* SEARCH BUTTON */}
-
-    <button
-      onClick={() => setSearchTerm(searchTerm.trim())}
-      className="
-        bg-purple-600
-        hover:bg-purple-700
-        text-white
-        px-6
-        py-3
-        rounded-lg
-        font-semibold
-        transition
-      "
-    >
-      Search
-    </button>
 
     {/* CLEAR BUTTON */}
 
     {searchTerm && (
       <button
         onClick={() => setSearchTerm("")}
-        className="
-          bg-gray-200
-          hover:bg-gray-300
-          text-gray-700
-          px-5
-          py-3
-          rounded-lg
-          font-semibold
-          transition
-        "
+        className="btn btn-secondary"
       >
         Clear
       </button>
@@ -611,12 +522,7 @@ export default function OrderManager() {
             {searchTerm.trim() && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="
-                  mt-3
-                  text-purple-600
-                  hover:text-purple-800
-                  font-semibold
-                "
+                className="btn btn-secondary mt-3"
               >
                 Clear search
               </button>
@@ -633,15 +539,7 @@ export default function OrderManager() {
               <div
                 key={order.id}
                 onClick={() => openOrder(order)}
-                className="
-                  border
-                  rounded-xl
-                  p-5
-                  cursor-pointer
-                  hover:bg-gray-50
-                  hover:shadow-md
-                  transition
-                "
+                className="cursor-pointer rounded-xl border border-line p-4 transition hover:border-brand hover:shadow-md sm:p-5"
               >
 
                 <div className="flex justify-between items-start gap-4">
@@ -669,7 +567,7 @@ export default function OrderManager() {
                   <div className="text-right">
 
                     <p className="font-bold">
-                      KSh {order.total_price}
+                      {formatKsh(order.total_price)}
                     </p>
 
                     <span
@@ -681,7 +579,7 @@ export default function OrderManager() {
                         rounded-full
                         text-sm
                         font-semibold
-                        ${getStatusClass(order.status)}
+                        ${statusClass(order.status)}
                       `}
                     >
                       {order.status}
@@ -691,9 +589,9 @@ export default function OrderManager() {
 
                 </div>
 
-                <p className="text-purple-600 text-sm mt-4">
-                  Click to view order details →
-                </p>
+                <button type="button" className="mt-3 block min-h-6 cursor-pointer text-sm font-semibold text-brand">
+                  View order details →
+                </button>
 
               </div>
 
@@ -712,29 +610,11 @@ export default function OrderManager() {
       {selectedOrder && (
 
         <div
-          className="
-            fixed
-            inset-0
-            bg-black/50
-            flex
-            items-center
-            justify-center
-            p-4
-            z-50
-          "
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
         >
 
           <div
-            className="
-              bg-white
-              rounded-2xl
-              shadow-xl
-              w-full
-              max-w-3xl
-              max-h-[90vh]
-              overflow-y-auto
-              p-6
-            "
+            className="max-h-[92svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 shadow-xl sm:p-6"
           >
 
             {/* =================================================
@@ -745,7 +625,7 @@ export default function OrderManager() {
 
               <div>
 
-                <h2 className="text-2xl font-bold">
+                <h2 className="text-xl font-bold text-ink">
                   Order #{selectedOrder.id}
                 </h2>
 
@@ -757,12 +637,8 @@ export default function OrderManager() {
 
               <button
                 onClick={closeOrder}
-                className="
-                  text-gray-500
-                  hover:text-red-500
-                  text-2xl
-                  transition
-                "
+                aria-label="Close order"
+                className="btn btn-secondary w-11 shrink-0 px-0 text-xl"
               >
                 ×
               </button>
@@ -774,14 +650,7 @@ export default function OrderManager() {
             ================================================= */}
 
             <div
-              className="
-                bg-purple-50
-                border
-                border-purple-100
-                rounded-xl
-                p-4
-                mb-6
-              "
+              className="mb-6 rounded-xl bg-brand-soft p-4"
             >
 
               <h3 className="font-bold mb-3">
@@ -797,18 +666,7 @@ export default function OrderManager() {
                       event.target.value
                     )
                   }
-                  className="
-                    border
-                    border-gray-300
-                    rounded-lg
-                    px-4
-                    py-2
-                    bg-white
-                    flex-1
-                    focus:outline-none
-                    focus:ring-2
-                    focus:ring-purple-500
-                  "
+                  className="field sm:flex-1"
                 >
 
                   <option value="Pending">
@@ -836,18 +694,7 @@ export default function OrderManager() {
                     selectedStatus ===
                       selectedOrder.status
                   }
-                  className="
-                    bg-purple-600
-                    hover:bg-purple-700
-                    disabled:bg-gray-400
-                    disabled:cursor-not-allowed
-                    text-white
-                    px-5
-                    py-2
-                    rounded-lg
-                    font-semibold
-                    transition
-                  "
+                  className="btn btn-primary"
                 >
 
                   {updatingStatus
@@ -875,12 +722,7 @@ export default function OrderManager() {
             ================================================= */}
 
             <div
-              className="
-                bg-gray-50
-                rounded-xl
-                p-4
-                mb-6
-              "
+              className="mb-6 rounded-xl bg-surface p-4 break-words"
             >
 
               <h3 className="font-bold mb-3">
@@ -938,11 +780,7 @@ export default function OrderManager() {
 
                   <div
                     key={item.id}
-                    className="
-                      border
-                      rounded-xl
-                      p-5
-                    "
+                    className="rounded-xl border border-line p-4"
                   >
 
                     {/* =================================================
@@ -950,11 +788,7 @@ export default function OrderManager() {
                     ================================================= */}
 
                     <div
-                      className="
-                        flex
-                        justify-between
-                        gap-4
-                      "
+                      className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between"
                     >
 
                       <div className="flex gap-4">
@@ -1000,16 +834,7 @@ export default function OrderManager() {
                       {/* ORDER ITEM NUMBER */}
 
                       <span
-                        className="
-                          bg-purple-100
-                          text-purple-700
-                          px-3
-                          py-1
-                          rounded-full
-                          text-sm
-                          h-fit
-                          whitespace-nowrap
-                        "
+                        className="h-fit self-start rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold whitespace-nowrap text-brand"
                       >
                         Order Item #{item.id}
                       </span>
@@ -1092,14 +917,7 @@ export default function OrderManager() {
                                           <img
                                             src={value.value}
                                             alt="Customer customization"
-                                            className="
-                                              w-48
-                                              h-48
-                                              object-cover
-                                              rounded-lg
-                                              border
-                                              shadow-sm
-                                            "
+                                            className="h-48 w-48 max-w-full rounded-lg border border-line object-cover"
                                           />
 
                                           <div className="flex flex-col gap-2">
@@ -1113,16 +931,7 @@ export default function OrderManager() {
                                                   value.field_label
                                                 )
                                               }
-                                              className="
-                                                bg-purple-600
-                                                hover:bg-purple-700
-                                                text-white
-                                                px-4
-                                                py-2
-                                                rounded-lg
-                                                font-semibold
-                                                transition
-                                              "
+                                              className="btn btn-primary"
                                             >
                                               Download Image
                                             </button>
@@ -1133,12 +942,7 @@ export default function OrderManager() {
                                               href={value.value}
                                               target="_blank"
                                               rel="noopener noreferrer"
-                                              className="
-                                                text-purple-600
-                                                hover:text-purple-800
-                                                text-sm
-                                                font-medium
-                                              "
+                                              className="py-2 text-sm font-semibold text-brand underline"
                                             >
                                               Open Full Image →
                                             </a>
@@ -1200,7 +1004,7 @@ export default function OrderManager() {
               </span>
 
               <span className="text-purple-600">
-                KSh {selectedOrder.total_price}
+                {formatKsh(selectedOrder.total_price)}
               </span>
 
             </div>
