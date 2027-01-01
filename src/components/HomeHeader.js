@@ -37,7 +37,7 @@ export default function HomeHeader() {
 
         {/* BOTTOM NAV */}
         <nav aria-label="Primary" className="col-span-2 sm:col-start-2">
-          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-4 sm:gap-x-8 text-base lg:text-lg tracking-wide">
+          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-2 sm:gap-x-4 lg:gap-x-8 text-sm sm:text-base lg:text-lg tracking-wide">
             <li>
               <Link href="/Services" className="inline-block py-2 underline-offset-4 hover:underline">
                 SERVICES
@@ -55,8 +55,8 @@ export default function HomeHeader() {
                 NO LIMIT BRANDS
               </Link>
             </li>
-            <li aria-hidden="true">@</li>
-            <li className="flex items-center gap-1">
+            <li aria-hidden="true" className="hidden sm:block">@</li>
+            <li className="flex w-full items-center justify-center gap-1 sm:w-auto">
               <Link href="/account" aria-label="Account" className={ICON_LINK}>
                 <User size={20} aria-hidden="true" />
               </Link>
