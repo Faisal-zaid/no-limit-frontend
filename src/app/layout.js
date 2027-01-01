@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="bg-nolimit-poster min-h-full flex flex-col text-[#5801B8] overflow-x-hidden">
+      <body className="bg-nolimit-poster min-h-full flex flex-col text-[#5801B8] overflow-x-clip">
         <Providers>{children}</Providers>
         <Footer />
         <Analytics/>
