@@ -3,8 +3,11 @@
 
 import { useEffect, useState } from "react";
 import { formatKsh } from "@/lib/format";
+import SectionHeader from "@/admin/sectionheader";
 
 export default function ProductManager() {
+  const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
 
@@ -494,14 +497,17 @@ export default function ProductManager() {
   // ==============================
 
   return (
-    <section className="space-y-10">
+    <section className="space-y-6">
 
-      <h1 className="mb-4 text-xl font-bold text-ink">
-        Add a product
-      </h1>
+      <SectionHeader title="Products" description={`${products.length} in the shop`}>
+        <button type="button" onClick={() => setShowForm((open) => !open)} aria-expanded={showForm} className="btn btn-primary">
+          {showForm ? "Close form" : "Add product"}
+        </button>
+      </SectionHeader>
 
       <form
         onSubmit={createProduct}
+        hidden={!showForm}
         className="card max-w-3xl space-y-5 p-5 sm:p-6"
       >
 
@@ -931,10 +937,12 @@ export default function ProductManager() {
       </form>
 
 
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-ink">Existing products ({products.length})</h2>
+      <div className="space-y-4">
+        <input type="search" aria-label="Search products" placeholder="Search products" value={search} onChange={(e) => setSearch(e.target.value)} className="field max-w-sm" />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {products.map((product) => (
+          {products
+            .filter((product) => product.name?.toLowerCase().includes(search.trim().toLowerCase()))
+            .map((product) => (
             <li key={product.id} className="card overflow-hidden">
               <div className="aspect-square bg-brand-soft">
                 {product.image && (
@@ -944,7 +952,9 @@ export default function ProductManager() {
               <div className="p-3 text-sm text-muted">
                 <h3 className="font-semibold break-words text-ink">{product.name}</h3>
                 <p>{formatKsh(product.base_price)}</p>
-                <p>Stock: {product.stock}</p>
+                <p className={product.stock <= 5 ? "font-semibold text-red-700" : undefined}>
+                  {product.stock <= 5 ? "Low stock" : "Stock"}: {product.stock}
+                </p>
                 <p>{categories.find((category) => category.id === product.category_id)?.name}</p>
               </div>
             </li>

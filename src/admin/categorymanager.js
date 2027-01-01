@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SectionHeader from "@/admin/sectionheader";
 
 export default function CategoryManager() {
   const [categories, setCategories] = useState([]);
@@ -22,6 +23,8 @@ export default function CategoryManager() {
   // =========================
 
   const [editingId, setEditingId] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const formOpen = showForm || editingId !== null;
 
 
   // =========================
@@ -252,17 +255,13 @@ export default function CategoryManager() {
 
       {/* HEADER */}
 
-      <div className="flex items-baseline justify-between gap-4">
-
-        <h2 className="text-xl font-bold text-ink">
-          Categories
-        </h2>
-
-        <span>
-          {categories.length} categories
-        </span>
-
-      </div>
+      <SectionHeader title="Categories" description={`${categories.length} in the shop`}>
+        {editingId === null && (
+          <button type="button" onClick={() => setShowForm((open) => !open)} aria-expanded={showForm} className="btn btn-primary">
+            {showForm ? "Close form" : "Add category"}
+          </button>
+        )}
+      </SectionHeader>
 
 
       {/* ERROR */}
@@ -280,6 +279,7 @@ export default function CategoryManager() {
 
       <form
         onSubmit={handleSubmit}
+        hidden={!formOpen}
         className="card max-w-2xl space-y-4 p-5 sm:p-6"
       >
 
@@ -360,7 +360,10 @@ export default function CategoryManager() {
           {editingId && (
             <button
               type="button"
-              onClick={clearForm}
+              onClick={() => {
+                clearForm();
+                setShowForm(false);
+              }}
               className="btn btn-secondary"
             >
               Cancel
@@ -378,10 +381,6 @@ export default function CategoryManager() {
 
       <div>
 
-        <h3 className="mb-4 font-bold text-ink">
-          Existing Categories
-        </h3>
-
 
         {loading ? (
           <p>Loading categories...</p>
@@ -389,7 +388,7 @@ export default function CategoryManager() {
           <p>No categories found.</p>
         ) : (
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
             {categories.map((category) => (
 
@@ -431,9 +430,10 @@ export default function CategoryManager() {
                   <div className="mt-auto flex gap-3 pt-4">
 
                     <button
-                      onClick={() =>
-                        startEditing(category)
-                      }
+                      onClick={() => {
+                        startEditing(category);
+                        window.scrollTo({ top: 0 });
+                      }}
                       className="btn btn-secondary"
                     >
                       Edit

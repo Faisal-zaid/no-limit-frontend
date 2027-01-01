@@ -55,8 +55,9 @@ export default function LoginPage() {
         return;
       }
 
-      // Redirect customer to the services page
-      router.push("/Services");
+      // Admins manage the shop; everyone else goes to the services page
+      const user = await userResponse.json();
+      router.push(user.role === "admin" ? "/admin" : "/Services");
     } catch (error) {
       console.error("Login error:", error);
       setError("Something went wrong. Please try again.");

@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { formatKsh } from "@/lib/format";
 import { statusClass } from "@/components/OrderList";
+import SectionHeader from "@/admin/sectionheader";
 
 export default function OrderManager() {
   const [orders, setOrders] = useState([]);
@@ -391,38 +392,30 @@ export default function OrderManager() {
 
   return (
     <>
-      <section className="card p-4 sm:p-6">
+      <section className="space-y-5">
 
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
-
-          <div>
-            <h2 className="text-xl font-bold text-ink">
-              Orders
-            </h2>
-
-            <p className="mt-1 text-sm text-muted">
-              Manage customer orders and track their progress.
-            </p>
-          </div>
-
-          <button
-            onClick={refreshOrders}
-            className="btn btn-secondary"
-          >
+        <SectionHeader title="Orders" description="Manage customer orders and track their progress.">
+          <button onClick={refreshOrders} className="btn btn-secondary">
             Refresh
           </button>
+        </SectionHeader>
 
-        </div>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {["Pending", "Processing", "Completed", "Cancelled"].map((status) => (
+            <div key={status} className="card p-4">
+              <dt className="text-sm text-muted">{status}</dt>
+              <dd className="mt-1 text-2xl font-bold text-ink">
+                {[...orders, ...historyOrders].filter((order) => order.status === status).length}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         {/* =================================================
             TABS
         ================================================= */}
 
-        <div className="scrollbar-hide mb-6 flex gap-2 overflow-x-auto p-1">
+        <div className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto p-1">
 
           <button
             onClick={() => {
@@ -452,7 +445,7 @@ export default function OrderManager() {
     SEARCH
 ================================================= */}
 
-<div className="mb-6">
+<div>
 
   <div className="flex flex-col sm:flex-row gap-3">
 
@@ -507,7 +500,7 @@ export default function OrderManager() {
 
         {filteredOrders.length === 0 ? (
 
-          <div className="text-center py-12">
+          <div className="card py-12 text-center">
 
             <p className="text-gray-500 text-lg">
 
@@ -532,72 +525,27 @@ export default function OrderManager() {
 
         ) : (
 
-          <div className="space-y-4">
-
+          <ul className="card divide-y divide-line overflow-hidden">
             {filteredOrders.map((order) => (
-
-              <div
-                key={order.id}
-                onClick={() => openOrder(order)}
-                className="cursor-pointer rounded-xl border border-line p-4 transition hover:border-brand hover:shadow-md sm:p-5"
-              >
-
-                <div className="flex justify-between items-start gap-4">
-
-                  {/* CUSTOMER */}
-
-                  <div>
-
-                    <h3 className="text-lg font-bold">
-                      Order #{order.id}
-                    </h3>
-
-                    <p className="text-gray-700">
-                      {order.customer_name}
-                    </p>
-
-                    <p className="text-gray-500">
-                      {order.customer_phone}
-                    </p>
-
-                  </div>
-
-                  {/* PRICE + STATUS */}
-
-                  <div className="text-right">
-
-                    <p className="font-bold">
-                      {formatKsh(order.total_price)}
-                    </p>
-
-                    <span
-                      className={`
-                        inline-block
-                        mt-2
-                        px-3
-                        py-1
-                        rounded-full
-                        text-sm
-                        font-semibold
-                        ${statusClass(order.status)}
-                      `}
-                    >
-                      {order.status}
-                    </span>
-
-                  </div>
-
-                </div>
-
-                <button type="button" className="mt-3 block min-h-6 cursor-pointer text-sm font-semibold text-brand">
-                  View order details →
+              <li key={order.id}>
+                <button
+                  type="button"
+                  onClick={() => openOrder(order)}
+                  className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 p-4 text-left hover:bg-brand-soft/50 sm:grid-cols-[6rem_1fr_8rem_7rem]"
+                >
+                  <span className="font-bold text-ink">#{order.id}</span>
+                  <span className="col-start-1 row-start-2 min-w-0 sm:col-start-auto sm:row-start-auto">
+                    <span className="block break-words text-ink">{order.customer_name}</span>
+                    <span className="block text-sm text-muted">{order.customer_phone}</span>
+                  </span>
+                  <span className="text-right font-semibold text-ink">{formatKsh(order.total_price)}</span>
+                  <span className={`col-start-2 row-start-2 justify-self-end rounded-full sm:col-start-auto sm:row-start-auto px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}>
+                    {order.status}
+                  </span>
                 </button>
-
-              </div>
-
+              </li>
             ))}
-
-          </div>
+          </ul>
 
         )}
 
