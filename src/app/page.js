@@ -4,9 +4,11 @@ import ProductTicker from "@/components/ProductTicker";
 
 export default function Home() {
     return (
-        <main className="bg-nolimit-poster min-h-svh w-full flex flex-col overflow-x-clip">
-            <Hero />
-            <ProductTicker />
+        <main className="w-full flex flex-col overflow-x-clip bg-cream">
+            <div className="bg-hero-wash flex min-h-svh flex-col">
+                <Hero />
+                <ProductTicker />
+            </div>
         </main>
     );
 }
