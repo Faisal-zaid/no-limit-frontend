@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import ProductTicker from "@/components/ProductTicker";
+import CategoryPreview from "@/components/home/CategoryPreview";
 
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
                 <Hero />
                 <ProductTicker />
             </div>
+            <CategoryPreview />
         </main>
     );
 }
