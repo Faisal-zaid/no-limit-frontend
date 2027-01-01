@@ -103,16 +103,6 @@ body {
   --animate-float: float 7s ease-in-out infinite;
 }
 
-@keyframes marquee {
-  to {
-    translate: -100% 0;
-  }
-}
-
-@theme inline {
-  --animate-marquee: marquee 30s linear infinite;
-}
-
 /* Sections drift in as they scroll into view, where the browser supports it */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
