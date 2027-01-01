@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 
-export default function Productdisplay({ selectedCategory }) {
+export default function Productdisplay({ categoryId, categoryName }) {
   const { addToCart } = useCart();
   const searchParams = useSearchParams();
 
@@ -83,9 +83,8 @@ export default function Productdisplay({ selectedCategory }) {
   // ==========================================
 
   const filteredProducts = products.filter((product) => {
-    const matchesCategory = selectedCategory
-      ? Number(product.category_id) ===
-        Number(selectedCategory.id)
+    const matchesCategory = categoryId
+      ? String(product.category_id) === categoryId
       : true;
 
     const query = searchQuery.trim().toLowerCase();
@@ -249,7 +248,7 @@ export default function Productdisplay({ selectedCategory }) {
       ) : (
         <>
           No products found for{" "}
-          {selectedCategory?.name || "this category"}.
+          {categoryName || "this category"}.
         </>
       )}
     </div>
@@ -271,8 +270,8 @@ export default function Productdisplay({ selectedCategory }) {
         <h2 className="text-lg sm:text-xl font-bold mb-6 text-gray-800">
   {searchQuery
     ? `Search results for "${searchQuery}"`
-    : selectedCategory
-      ? `${selectedCategory.name} Products`
+    : categoryName
+            ? `${categoryName} Products`
       : "All Products"}
 </h2>
 
