@@ -1,3 +1,8 @@
+import Link from "next/link";
+import { whatsappUrl } from "@/lib/contact";
+
+const LINK = "py-1.5 text-sm text-gray-400 hover:text-purple-400 transition";
+
 export default function Footer() {
   return (
     <footer className="w-full bg-black text-white px-6 py-10">
@@ -13,24 +18,26 @@ export default function Footer() {
 
         {/* Links */}
         <div className="flex gap-10">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-start gap-1">
             <h3 className="text-sm font-semibold">SHOP</h3>
-            <button className="text-sm text-gray-400 hover:text-purple-500 transition">
+            <Link href="/productspage" className={LINK}>
               Products
-            </button>
-            <button className="text-sm text-gray-400 hover:text-purple-500 transition">
+            </Link>
+            <Link href="/categoriespage" className={LINK}>
               Categories
-            </button>
+            </Link>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-start gap-1">
             <h3 className="text-sm font-semibold">COMPANY</h3>
-            <button className="text-sm text-gray-400 hover:text-purple-500 transition">
-              About
-            </button>
-            <button className="text-sm text-gray-400 hover:text-purple-500 transition">
+            <a
+              href={whatsappUrl("Hello No Limit Brands, I have a question.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK}
+            >
               Contact
-            </button>
+            </a>
           </div>
         </div>
       </div>
