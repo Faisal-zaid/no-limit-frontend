@@ -20,7 +20,10 @@ function Layer({ name, alt = "", preload = false }) {
 
 export default function HeroShowcase() {
   return (
-    <div className="relative aspect-[1079/976] w-full max-w-[min(26rem,83svh)] sm:max-w-[min(32rem,83svh)] lg:max-w-[min(36rem,83svh)]">
+    <div className="relative isolate aspect-[1079/976] w-full max-w-[min(26rem,83svh)] sm:max-w-[min(32rem,83svh)] lg:max-w-[min(36rem,83svh)]">
+      {/* soft floor so the products do not look like they float in space */}
+      <div aria-hidden="true" className="absolute inset-x-[2%] bottom-0 h-[16%] rounded-[50%] bg-white/35 blur-xl -z-10" />
+
       <div className="absolute inset-0">
         <Layer
           name="main"
