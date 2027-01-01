@@ -18,12 +18,13 @@ export default function Hero() {
           {/* LOGO & LOCATION GROUP */}
           <div className="flex items-center justify-between w-full sm:w-auto gap-4">
             <Image
-              src="/images/nolimit-logo.png"
+              src="/images/nolimit-logo-trimmed.png"
               alt="No Limit Brands logo"
-              width={77}
-              height={75}
-              priority
-              className="w-[50px] sm:w-[68px] lg:w-[77px] h-auto object-contain"
+              width={441}
+              height={446}
+              sizes="96px"
+              preload
+              className="w-16 sm:w-20 lg:w-24 h-auto object-contain"
             />
 
             <p className="sm:hidden text-xs tracking-wide text-brand">
