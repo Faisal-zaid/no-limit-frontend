@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { rancho, londrina } from "../app/fonts";
+import { rancho, londrina } from "@/app/fonts";
 import Link from "next/link";
 
 export default function Hero() {

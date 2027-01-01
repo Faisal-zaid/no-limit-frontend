@@ -1,4 +1,4 @@
-import Hero from "../pages/Hero";
+import Hero from "@/components/Hero";
 import Services from "../pages/Services";
 
 
