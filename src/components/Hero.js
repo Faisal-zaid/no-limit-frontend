@@ -71,7 +71,7 @@ export default function Hero() {
           </div>
 
           {/* DESCRIPTION */}
-          <div className="text-[16px] sm:text-[19px] lg:text-[21px] leading-[1.6] text-brand max-w-xl">
+          <div className="text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-normal text-brand-deep max-w-xl text-pretty">
             <p>
               Delivering custom print and branding experiences that blend
               visual clarity with premium production. Built for brands,
