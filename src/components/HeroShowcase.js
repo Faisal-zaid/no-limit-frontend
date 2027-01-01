@@ -21,6 +21,12 @@ function Layer({ name, alt = "", preload = false }) {
 export default function HeroShowcase() {
   return (
     <div className="relative isolate aspect-[1079/976] w-full max-w-[min(26rem,83svh)] sm:max-w-[min(32rem,83svh)] lg:max-w-[min(36rem,83svh)]">
+      {/* slow poster sunburst */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-[12%] -z-20 rounded-full bg-[repeating-conic-gradient(rgb(255_255_255/0.22)_0deg_7deg,transparent_7deg_20deg)] [mask-image:radial-gradient(closest-side,black_35%,transparent)] motion-safe:animate-sunburst"
+      />
+
       {/* soft floor so the products do not look like they float in space */}
       <div aria-hidden="true" className="absolute inset-x-[2%] bottom-0 h-[16%] rounded-[50%] bg-white/35 blur-xl -z-10" />
 
