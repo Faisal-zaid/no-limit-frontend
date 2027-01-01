@@ -38,12 +38,12 @@ export default function HomeHeader() {
         {/* BOTTOM NAV */}
         <nav aria-label="Primary" className="col-span-2 sm:col-start-2">
           <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-4 sm:gap-x-8 text-base lg:text-lg tracking-wide">
-              <li>
-                <Link href="/Services" className="inline-block py-2 underline-offset-4 hover:underline">
-                  SERVICES
-                </Link>
-              </li>
-              <li aria-hidden="true">@</li>
+            <li>
+              <Link href="/Services" className="inline-block py-2 underline-offset-4 hover:underline">
+                SERVICES
+              </Link>
+            </li>
+            <li aria-hidden="true">@</li>
             <li>
               <Link href="/categoriespage" className="inline-block py-2 underline-offset-4 hover:underline">
                 COLLECTIONS
@@ -55,23 +55,23 @@ export default function HomeHeader() {
                 NO LIMIT BRANDS
               </Link>
             </li>
-              <li aria-hidden="true">@</li>
-              <li className="flex items-center gap-1">
-                <Link href="/account" aria-label="Account" className={ICON_LINK}>
-                  <User size={20} aria-hidden="true" />
-                </Link>
-                <Link href="/cartpage" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} className={ICON_LINK}>
-                  <ShoppingCart size={20} aria-hidden="true" />
-                  {count > 0 && (
-                    <span className="absolute top-0 right-0 min-w-5 rounded-full bg-brand px-1.5 text-center text-xs leading-5 text-white">
-                      {count}
-                    </span>
-                  )}
-                </Link>
-                <Link href="/login" className="inline-block px-2 py-2 underline-offset-4 hover:underline">
-                  SIGN IN
-                </Link>
-              </li>
+            <li aria-hidden="true">@</li>
+            <li className="flex items-center gap-1">
+              <Link href="/account" aria-label="Account" className={ICON_LINK}>
+                <User size={20} aria-hidden="true" />
+              </Link>
+              <Link href="/cartpage" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} className={ICON_LINK}>
+                <ShoppingCart size={20} aria-hidden="true" />
+                {count > 0 && (
+                  <span className="absolute top-0 right-0 min-w-5 rounded-full bg-brand px-1.5 text-center text-xs leading-5 text-white">
+                    {count}
+                  </span>
+                )}
+              </Link>
+              <Link href="/login" className="inline-block px-2 py-2 underline-offset-4 hover:underline">
+                SIGN IN
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
