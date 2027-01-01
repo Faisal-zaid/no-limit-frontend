@@ -263,14 +263,14 @@ export default function Admin() {
           </div>
 
           <nav aria-label="Admin sections">
-            <ul className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto p-1 lg:flex-col lg:gap-1">
+            <ul className="grid grid-cols-2 gap-2 sm:flex lg:flex-col lg:gap-1">
               {TABS.map(({ name, Icon }) => (
-                <li key={name} className="shrink-0">
+                <li key={name}>
                   <button
                     type="button"
                     onClick={() => setTab(name)}
                     aria-current={tab === name ? "page" : undefined}
-                    className="chip gap-2 lg:min-h-11 lg:w-full lg:rounded-xl lg:border-transparent lg:aria-[current]:border-brand"
+                    className="chip w-full justify-center gap-2 lg:justify-start lg:min-h-11 lg:w-full lg:rounded-xl lg:border-transparent lg:aria-[current]:border-brand"
                   >
                     <Icon size={18} aria-hidden="true" />
                     {name}

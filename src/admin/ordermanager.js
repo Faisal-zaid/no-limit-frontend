@@ -534,12 +534,12 @@ export default function OrderManager() {
                   className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 p-4 text-left hover:bg-brand-soft/50 sm:grid-cols-[6rem_1fr_8rem_7rem]"
                 >
                   <span className="font-bold text-ink">#{order.id}</span>
-                  <span className="order-last col-span-2 min-w-0 sm:order-none sm:col-span-1">
+                  <span className="col-start-1 row-start-2 min-w-0 sm:col-start-auto sm:row-start-auto">
                     <span className="block break-words text-ink">{order.customer_name}</span>
                     <span className="block text-sm text-muted">{order.customer_phone}</span>
                   </span>
                   <span className="text-right font-semibold text-ink">{formatKsh(order.total_price)}</span>
-                  <span className={`justify-self-end rounded-full px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}>
+                  <span className={`col-start-2 row-start-2 justify-self-end rounded-full sm:col-start-auto sm:row-start-auto px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}>
                     {order.status}
                   </span>
                 </button>
