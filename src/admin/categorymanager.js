@@ -34,8 +34,7 @@ export default function CategoryManager() {
       setError("");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/category`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/category`, { credentials: "include" });
 
       if (!response.ok) {
         throw new Error("Failed to fetch categories");
@@ -81,11 +80,10 @@ export default function CategoryManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/category`,
-        {
+        { credentials: "include",
           method: "POST",
           body: formData,
-        }
-      );
+        });
 
       const data = await response.json();
 
@@ -129,11 +127,10 @@ export default function CategoryManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/category/${editingId}`,
-        {
+        { credentials: "include",
           method: "PATCH",
           body: formData,
-        }
-      );
+        });
 
       const data = await response.json();
 
@@ -172,10 +169,9 @@ export default function CategoryManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/category/${categoryId}`,
-        {
+        { credentials: "include",
           method: "DELETE",
-        }
-      );
+        });
 
       const data = await response.json();
 

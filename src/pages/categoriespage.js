@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/lib/contact";
 import { useState } from "react";
 import Categorydisplay from "@/components/categorydisplay";
 import Link from "next/link";
@@ -10,13 +11,9 @@ import Navbar from "@/components/Navbar";
 export default function CategoriesPage() {
   const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const phoneNumber = "254780887324";
-
-  const defaultMessage = encodeURIComponent(
-    "Hello No Limit Brands! I would like to consult on your branding services.",
+  const consultUrl = whatsappUrl(
+    "Hello No Limit Brands! I would like to consult on your branding services."
   );
-
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 
   return (
     <section className="min-h-screen bg-nolimit-poster">
@@ -409,7 +406,7 @@ export default function CategoriesPage() {
           </p>
 
           <Link
-            href={whatsappUrl}
+            href={consultUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="

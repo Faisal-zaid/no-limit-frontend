@@ -279,8 +279,7 @@ export default function CartPage() {
         attempts++;
 
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/mpesa/payment-status/${currentOrderId}`,
-        );
+          `${process.env.NEXT_PUBLIC_API_URL}/mpesa/payment-status/${currentOrderId}`, { credentials: "include" });
 
         const data = await response.json();
 
@@ -450,11 +449,10 @@ export default function CartPage() {
 
             const imageResponse = await fetch(
               `${process.env.NEXT_PUBLIC_API_URL}/upload-custom-image`,
-              {
+              { credentials: "include",
                 method: "POST",
                 body: imageFormData,
-              },
-            );
+              });
 
             const imageData = await imageResponse.json();
 
@@ -490,11 +488,10 @@ export default function CartPage() {
 
             const imageResponse = await fetch(
               `${process.env.NEXT_PUBLIC_API_URL}/upload-custom-image`,
-              {
+              { credentials: "include",
                 method: "POST",
                 body: imageFormData,
-              },
-            );
+              });
 
             const imageData = await imageResponse.json();
 
@@ -596,7 +593,7 @@ export default function CartPage() {
 
       const mpesaResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/mpesa/stkpush`,
-        {
+        { credentials: "include",
           method: "POST",
 
           headers: {
@@ -608,8 +605,7 @@ export default function CartPage() {
 
             phone_number: customerPhone.trim(),
           }),
-        },
-      );
+        });
 
       const mpesaData = await mpesaResponse.json();
 

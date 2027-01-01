@@ -43,8 +43,7 @@ export default function OrderManager() {
       setLoading(true);
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/order`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/order`, { credentials: "include" });
 
       if (!response.ok) {
         throw new Error("Failed to fetch orders");
@@ -69,8 +68,7 @@ export default function OrderManager() {
   async function fetchOrderHistory() {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/order/history`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/order/history`, { credentials: "include" });
 
       if (!response.ok) {
         throw new Error("Failed to fetch order history");
@@ -112,8 +110,7 @@ export default function OrderManager() {
       // =====================================================
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/orderitem/order/${order.id}`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/orderitem/order/${order.id}`, { credentials: "include" });
 
       if (!response.ok) {
         console.error(
@@ -144,8 +141,7 @@ export default function OrderManager() {
         items.map(async (item) => {
           try {
             const valueResponse = await fetch(
-              `${process.env.NEXT_PUBLIC_API_URL}/orderitemfieldvalue/orderitem/${item.id}`
-            );
+              `${process.env.NEXT_PUBLIC_API_URL}/orderitemfieldvalue/orderitem/${item.id}`, { credentials: "include" });
 
             let customValues = [];
 
@@ -207,7 +203,7 @@ export default function OrderManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/order/${selectedOrder.id}`,
-        {
+        { credentials: "include",
           method: "PATCH",
 
           headers: {
@@ -221,8 +217,7 @@ export default function OrderManager() {
             status: selectedStatus,
             total_price: selectedOrder.total_price,
           }),
-        }
-      );
+        });
 
       if (!response.ok) {
         const errorData = await response.json();

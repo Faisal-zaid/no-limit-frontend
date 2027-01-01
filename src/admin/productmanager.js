@@ -25,8 +25,7 @@ export default function ProductManager() {
   async function loadCategories() {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/category`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/category`, { credentials: "include" });
 
       if (!response.ok) {
         throw new Error("Failed to load categories");
@@ -46,8 +45,7 @@ export default function ProductManager() {
   async function loadProducts() {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/product`
-      );
+        `${process.env.NEXT_PUBLIC_API_URL}/product`, { credentials: "include" });
 
       if (!response.ok) {
         throw new Error("Failed to load products");
@@ -247,11 +245,10 @@ export default function ProductManager() {
 
       const productResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/product`,
-        {
+        { credentials: "include",
           method: "POST",
           body: productForm,
-        }
-      );
+        });
 
       const productData =
         await productResponse.json();
@@ -308,7 +305,7 @@ export default function ProductManager() {
         const fieldResponse =
           await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}/productfield`,
-            {
+            { credentials: "include",
               method: "POST",
 
               headers: {
@@ -333,8 +330,7 @@ export default function ProductManager() {
                 placeholder:
                   field.placeholder || "",
               }),
-            }
-          );
+            });
 
         const fieldData =
           await fieldResponse.json();
@@ -359,8 +355,7 @@ export default function ProductManager() {
 
         const fieldsResponse =
           await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/productfield`
-          );
+            `${process.env.NEXT_PUBLIC_API_URL}/productfield`, { credentials: "include" });
 
         const allFields =
           await fieldsResponse.json();
@@ -419,7 +414,7 @@ export default function ProductManager() {
             const optionResponse =
               await fetch(
                 `${process.env.NEXT_PUBLIC_API_URL}/productfieldoption`,
-                {
+                { credentials: "include",
                   method: "POST",
 
                   headers: {
@@ -435,8 +430,7 @@ export default function ProductManager() {
                     value:
                       option.value.trim(),
                   }),
-                }
-              );
+                });
 
             const optionData =
               await optionResponse.json();
