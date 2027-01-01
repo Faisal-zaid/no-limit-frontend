@@ -4,7 +4,7 @@ import Link from "next/link";
 import { whatsappUrl } from "@/lib/contact";
 
 const BUTTON =
-  "inline-flex min-h-13 w-full items-center justify-center rounded-xl border-2 border-brand px-8 text-lg font-black shadow-[2px_3px_0px_var(--color-brand-deep)] transition sm:w-auto";
+  "inline-flex min-h-13 w-full items-center justify-center rounded-xl border-2 border-brand px-8 text-lg font-black shadow-[2px_3px_0px_var(--color-brand-deep)] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none motion-reduce:transition-none sm:w-auto";
 
 export default function Hero() {
   return (
