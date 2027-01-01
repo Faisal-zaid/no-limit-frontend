@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { rancho, londrina } from "@/app/fonts";
 import Link from "next/link";
+import { whatsappUrl } from "@/lib/contact";
 
 export default function Hero() {
   return (
@@ -111,7 +112,9 @@ export default function Hero() {
             </Link>
 
             <a
-              href="https://wa.me/254712345678?text=Hello%20No%20Limit%20Brands%2C%20I%27d%20like%20to%20inquire%20about%20your%20custom%20branding%20and%20merchandise%20services."
+              href={whatsappUrl(
+                "Hello No Limit Brands, I'd like to inquire about your custom branding and merchandise services."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="
