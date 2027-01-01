@@ -21,6 +21,11 @@ export default function Hero() {
         {/* LEFT COLUMN: TEXT & CTA */}
         <div className="w-full flex flex-col text-center split:text-left items-center split:items-start">
 
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-honey/40 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-deep motion-safe:animate-rise-in">
+            <span aria-hidden="true" className="size-2 rounded-full bg-honey" />
+            Custom branding &amp; merchandise · Nairobi, KE
+          </p>
+
           {/* HEADLINE */}
           <h1 className="mb-5 text-[clamp(2.5rem,1.4rem+4.6vw,4.75rem)] leading-[1.02] font-extrabold tracking-tight text-balance text-brand-deep motion-safe:animate-rise-in [animation-delay:120ms]">
             No Limit Brands, crafted for{" "}
