@@ -35,16 +35,11 @@ export default function Hero() {
           </h1>
 
           {/* DESCRIPTION */}
-          <div className="text-[clamp(1.125rem,1rem+0.4vw,1.375rem)] leading-normal text-brand-deep max-w-xl text-pretty motion-safe:animate-rise-in [animation-delay:360ms]">
-            <p>
-              Delivering custom print and branding experiences that blend
-              visual clarity with premium production. Built for brands,
-              events, and businesses that aim to lead rather than follow.
-              Each order is executed with extreme attention to detail —
-              focusing on material durability, vibrant color output, and
-              seamless design integration.
-            </p>
-          </div>
+          <p className="max-w-xl text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-relaxed text-pretty text-muted motion-safe:animate-rise-in [animation-delay:240ms]">
+            Custom print and branding for brands, events and businesses that aim
+            to lead. Every order is made with close attention to durable
+            materials, rich colour and clean design.
+          </p>
 
           {/* BUTTONS */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:480ms]">
