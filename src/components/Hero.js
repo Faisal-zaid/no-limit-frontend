@@ -10,7 +10,7 @@ export default function Hero() {
           HEADER (Mobile & PC Optimized - Top Line Removed)
       ===================================================== */}
 
-      <header className={`${rancho.className} w-full`}>
+      <header className={`${rancho.className} w-full [font-synthesis:none]`}>
 
         {/* TOP ROW */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
@@ -26,18 +26,18 @@ export default function Hero() {
               className="w-[50px] sm:w-[68px] lg:w-[77px] h-auto object-contain"
             />
 
-            <p className="sm:hidden text-xs font-black tracking-wide text-[#5801B8]">
+            <p className="sm:hidden text-xs tracking-wide text-[#5801B8]">
               NAIROBI, KE
             </p>
           </div>
 
-          <p className="hidden sm:block text-sm lg:text-base font-black tracking-wide text-[#5801B8]">
+          <p className="hidden sm:block text-sm lg:text-base tracking-wide text-[#5801B8]">
             NAIROBI, KE
           </p>
 
           {/* BRAND DESCRIPTION */}
           <div className="text-center sm:text-right">
-            <p className="text-xs sm:text-sm lg:text-base font-black tracking-wide text-[#5801B8]">
+            <p className="text-xs sm:text-sm lg:text-base tracking-wide text-[#5801B8]">
               CUSTOM BRANDING & MERCHANDISE
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function Hero() {
 
         {/* BOTTOM NAV (Border removed) */}
         <div className="mt-3 sm:mt-4">
-          <ul className="flex justify-center sm:justify-end items-center gap-4 sm:gap-8 lg:gap-12 text-xs sm:text-base lg:text-[18px] list-none tracking-wide font-extrabold text-[#5801B8]">
+          <ul className="flex justify-center sm:justify-end items-center gap-4 sm:gap-8 lg:gap-12 text-xs sm:text-base lg:text-[18px] list-none tracking-wide text-[#5801B8]">
             <li className="cursor-pointer hover:opacity-75 transition">
               COLLECTIONS
             </li>
