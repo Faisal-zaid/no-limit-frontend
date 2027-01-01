@@ -1,49 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import { rancho } from "@/app/fonts";
+
+const NAV_LINK =
+  "flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand";
 
 export default function HomeHeader() {
   return (
-    <header className={`${rancho.className} w-full [font-synthesis:none]`}>
-
-      {/* TOP ROW */}
-      <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-8">
+    <header className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-3xl border border-white/70 bg-white/70 px-4 py-2 shadow-sm backdrop-blur md:rounded-full md:px-6">
+      <Link href="/" className="shrink-0">
         <Image
           src="/images/nolimit-logo-trimmed.png"
-          alt="No Limit Brands logo"
+          alt="No Limit Brands home"
           width={441}
           height={446}
-          sizes="96px"
+          sizes="64px"
           preload
-          className="w-16 sm:w-20 lg:w-24 h-auto justify-self-start sm:row-span-2"
+          className="h-auto w-12 sm:w-14"
         />
+      </Link>
 
-        <p className="justify-self-end sm:justify-self-center text-base lg:text-lg tracking-wide">
-          NAIROBI, KE
-        </p>
-
-        <p className="col-span-2 text-center text-base sm:col-span-1 sm:text-right lg:text-lg tracking-wide">
-          CUSTOM BRANDING &amp; MERCHANDISE
-        </p>
-
-        {/* BOTTOM NAV */}
-        <nav aria-label="Primary" className="col-span-2 sm:col-start-2">
-          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-4 sm:gap-x-8 text-lg lg:text-xl tracking-wide">
-            <li>
-              <Link href="/categoriespage" className="inline-block py-2 underline-offset-4 hover:underline">
-                COLLECTIONS
-              </Link>
-            </li>
-            <li aria-hidden="true">@</li>
-            <li>
-              <Link href="/productspage" className="inline-block py-2 underline-offset-4 hover:underline">
-                NO LIMIT BRANDS
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
+      <nav aria-label="Primary" className="order-last w-full md:order-none md:w-auto">
+        <ul className="flex justify-center gap-1">
+          <li>
+            <Link href="/categoriespage" className={NAV_LINK}>Collections</Link>
+          </li>
+          <li>
+            <Link href="/productspage" className={NAV_LINK}>Products</Link>
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 }
