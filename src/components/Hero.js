@@ -13,36 +13,24 @@ export default function Hero() {
       <header className={`${rancho.className} w-full [font-synthesis:none]`}>
 
         {/* TOP ROW */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:grid-cols-[1fr_auto_1fr]">
+          <Image
+            src="/images/nolimit-logo-trimmed.png"
+            alt="No Limit Brands logo"
+            width={441}
+            height={446}
+            sizes="96px"
+            preload
+            className="w-16 sm:w-20 lg:w-24 h-auto"
+          />
 
-          {/* LOGO & LOCATION GROUP */}
-          <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-            <Image
-              src="/images/nolimit-logo-trimmed.png"
-              alt="No Limit Brands logo"
-              width={441}
-              height={446}
-              sizes="96px"
-              preload
-              className="w-16 sm:w-20 lg:w-24 h-auto object-contain"
-            />
-
-            <p className="sm:hidden text-xs tracking-wide text-brand">
-              NAIROBI, KE
-            </p>
-          </div>
-
-          <p className="hidden sm:block text-sm lg:text-base tracking-wide text-brand">
+          <p className="justify-self-end sm:justify-self-center text-base lg:text-lg tracking-wide">
             NAIROBI, KE
           </p>
 
-          {/* BRAND DESCRIPTION */}
-          <div className="text-center sm:text-right">
-            <p className="text-xs sm:text-sm lg:text-base tracking-wide text-brand">
-              CUSTOM BRANDING & MERCHANDISE
-            </p>
-          </div>
-
+          <p className="col-span-2 text-center text-base sm:col-span-1 sm:text-right lg:text-lg tracking-wide">
+            CUSTOM BRANDING &amp; MERCHANDISE
+          </p>
         </div>
 
         {/* BOTTOM NAV (Border removed) */}
