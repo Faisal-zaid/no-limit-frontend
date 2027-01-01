@@ -12,7 +12,7 @@ const PRODUCTS = [
 // The list is rendered twice so the loop has no visible seam.
 export default function ProductTicker() {
   return (
-    <div className="group flex overflow-hidden bg-brand py-3 text-lg font-bold uppercase tracking-wide text-brand-gold">
+    <div className="group relative z-10 flex overflow-hidden bg-brand py-3 text-lg font-bold uppercase tracking-wide text-brand-gold">
       {[false, true].map((duplicate) => (
         <ul
           key={String(duplicate)}
