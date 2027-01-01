@@ -27,6 +27,18 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+@layer base {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-brand-deep);
+    outline-offset: 3px;
+  }
+
+  footer a:focus-visible {
+    outline-color: var(--color-brand-gold);
+  }
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
