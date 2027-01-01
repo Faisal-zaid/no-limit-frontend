@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ShoppingCart, User } from "lucide-react";
 
 const NAV_LINK =
   "flex min-h-10 items-center justify-center rounded-full px-4 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand";
+
+const ICON_LINK =
+  "relative inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-soft hover:text-brand";
 
 export default function HomeHeader() {
   return (
@@ -32,6 +36,16 @@ export default function HomeHeader() {
           </li>
         </ul>
       </nav>
+
+      <div className="flex items-center gap-1">
+        <Link href="/account" aria-label="Account" className={ICON_LINK}>
+          <User size={20} aria-hidden="true" />
+        </Link>
+        <Link href="/cartpage" aria-label="Cart" className={ICON_LINK}>
+          <ShoppingCart size={20} aria-hidden="true" />
+        </Link>
+        <Link href="/login" className="btn btn-primary ml-1 rounded-full">Sign in</Link>
+      </div>
     </header>
   );
 }
