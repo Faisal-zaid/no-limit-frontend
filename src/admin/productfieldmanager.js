@@ -24,7 +24,7 @@ export default function ProductFieldManager() {
   // =====================================================
   async function loadProducts() {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product`);
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product`, { credentials: "include" });
       if (!response.ok) throw new Error("Failed to load products");
       const data = await response.json();
       setProducts(data);
@@ -47,7 +47,7 @@ export default function ProductFieldManager() {
         url = `${process.env.NEXT_PUBLIC_API_URL}/productfield/product/${selectedProductId}`;
       }
 
-      const response = await fetch(url);
+      const response = await fetch(url, { credentials: "include" });
       if (!response.ok) throw new Error("Failed to load product fields");
 
       const data = await response.json();
@@ -90,11 +90,10 @@ export default function ProductFieldManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/productfield`,
-        {
+        { credentials: "include",
           method: "POST",
           body: formData,
-        }
-      );
+        });
 
       const data = await response.json();
 
@@ -126,11 +125,10 @@ export default function ProductFieldManager() {
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/productfield/${editingId}`,
-        {
+        { credentials: "include",
           method: "PATCH",
           body: formData,
-        }
-      );
+        });
 
       const data = await response.json();
 
@@ -159,8 +157,7 @@ export default function ProductFieldManager() {
       setError("");
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/productfield/${fieldId}`,
-        { method: "DELETE" }
-      );
+        { credentials: "include", method: "DELETE" });
 
       const data = await response.json();
 
