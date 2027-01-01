@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -245,15 +246,14 @@ export function CartProvider({ children }) {
         "PRODUCT ADDED TO CART:",
         productForCart
       );
+      return true;
     } catch (error) {
       console.error(
         "Failed to add product to cart:",
         error
       );
 
-      alert(
-        "There was a problem adding the image to your cart."
-      );
+      return false;
     }
   }
 
@@ -316,9 +316,10 @@ export function CartProvider({ children }) {
   // CLEAR CART
   // =====================================================
 
-  function clearCart() {
+  // Stable identity: the checkout's payment polling depends on it.
+  const clearCart = useCallback(() => {
     setCart([]);
-  }
+  }, []);
 
   // =====================================================
   // CART TOTAL
@@ -343,6 +344,8 @@ export function CartProvider({ children }) {
 
   const value = {
     cart,
+
+    cartLoaded,
 
     addToCart,
 

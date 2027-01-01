@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFD000;
-  --foreground: #5801B8;
+  --background: #faf9f7;
+  --foreground: #1f1a2b;
 }
 
 /* Two-column hero: desktops, and any landscape screen wide enough for it */
@@ -16,6 +16,11 @@
   --color-brand: #5801b8;
   --color-brand-deep: #2d0063;
   --color-brand-gold: #ffd000;
+  --color-brand-soft: #f3edfb;
+  --color-surface: #faf9f7;
+  --color-line: #e8e4ee;
+  --color-ink: #1f1a2b;
+  --color-muted: #625c70;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -23,7 +28,8 @@
 }
 
 body {
-  color: #5801B8;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
@@ -146,7 +152,63 @@ body {
   --animate-marquee: marquee 30s linear infinite;
 }
 
+/* Shared building blocks for every page apart from the poster-style home */
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-deep;
+  }
+
+  .btn-secondary {
+    @apply border-line bg-white text-ink hover:border-brand hover:text-brand;
+  }
+
+  .btn-danger {
+    @apply border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  /* 16px text stops iOS zooming into a focused field */
+  .field {
+    @apply min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3.5 py-2 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none disabled:bg-surface;
+  }
+
+  .chip {
+    @apply inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-full border border-line bg-white px-4 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:border-brand hover:text-brand aria-[current]:border-brand aria-[current]:bg-brand aria-[current]:text-white;
+  }
+
+  .alert-error {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700;
+  }
+
+  .alert-success {
+    @apply rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800;
+  }
+}
+
 @layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
     background: radial-gradient(

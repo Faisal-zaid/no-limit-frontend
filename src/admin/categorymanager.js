@@ -248,13 +248,13 @@ export default function CategoryManager() {
   // =========================
 
   return (
-    <section className="p-6">
+    <section className="space-y-6">
 
       {/* HEADER */}
 
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex items-baseline justify-between gap-4">
 
-        <h2 className="text-2xl font-bold">
+        <h2 className="text-xl font-bold text-ink">
           Categories
         </h2>
 
@@ -268,7 +268,7 @@ export default function CategoryManager() {
       {/* ERROR */}
 
       {error && (
-        <div className="mb-5 p-3 bg-red-100 text-red-700 rounded">
+        <div className="alert-error">
           {error}
         </div>
       )}
@@ -280,10 +280,10 @@ export default function CategoryManager() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 mb-10 p-5 bg-white/80 rounded-xl"
+        className="card max-w-2xl space-y-4 p-5 sm:p-6"
       >
 
-        <h3 className="text-xl font-semibold">
+        <h3 className="font-bold text-ink">
           {editingId
             ? "Edit Category"
             : "Create Category"}
@@ -295,9 +295,10 @@ export default function CategoryManager() {
         <input
           type="text"
           placeholder="Category name"
+          aria-label="Category name"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="w-full border p-3 rounded"
+          className="field"
         />
 
 
@@ -305,11 +306,12 @@ export default function CategoryManager() {
 
         <textarea
           placeholder="Description"
+          aria-label="Description"
           value={description}
           onChange={(event) =>
             setDescription(event.target.value)
           }
-          className="w-full border p-3 rounded"
+          className="field"
         />
 
 
@@ -318,11 +320,12 @@ export default function CategoryManager() {
         <input
           type="text"
           placeholder="Subheading"
+          aria-label="Subheading"
           value={subheading}
           onChange={(event) =>
             setSubheading(event.target.value)
           }
-          className="w-full border p-3 rounded"
+          className="field"
         />
 
 
@@ -330,22 +333,23 @@ export default function CategoryManager() {
 
         <input
           id="category-image"
+          aria-label="Category image"
           type="file"
           accept="image/*"
           onChange={(event) =>
             setImage(event.target.files[0])
           }
-          className="w-full"
+          className="block w-full text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-xl file:border file:border-line file:bg-white file:px-4 file:font-semibold file:text-ink"
         />
 
 
         {/* BUTTONS */}
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
 
           <button
             type="submit"
-            className="px-5 py-2 bg-black text-white rounded"
+            className="btn btn-primary"
           >
             {editingId
               ? "Update Category"
@@ -357,7 +361,7 @@ export default function CategoryManager() {
             <button
               type="button"
               onClick={clearForm}
-              className="px-5 py-2 border rounded"
+              className="btn btn-secondary"
             >
               Cancel
             </button>
@@ -374,7 +378,7 @@ export default function CategoryManager() {
 
       <div>
 
-        <h3 className="text-xl font-semibold mb-5">
+        <h3 className="mb-4 font-bold text-ink">
           Existing Categories
         </h3>
 
@@ -385,13 +389,13 @@ export default function CategoryManager() {
           <p>No categories found.</p>
         ) : (
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
             {categories.map((category) => (
 
               <div
                 key={category.id}
-                className="bg-white/90 rounded-xl overflow-hidden shadow"
+                className="card flex flex-col overflow-hidden"
               >
 
                 {/* IMAGE */}
@@ -400,37 +404,37 @@ export default function CategoryManager() {
                   <img
                     src={category.image}
                     alt={category.name}
-                    className="w-full h-48 object-cover"
+                    className="aspect-[4/3] w-full bg-brand-soft object-cover"
                   />
                 )}
 
 
                 {/* CONTENT */}
 
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-4">
 
-                  <h3 className="text-xl font-bold">
+                  <h3 className="font-bold break-words text-ink">
                     {category.name}
                   </h3>
 
-                  <p className="text-sm mt-2">
+                  <p className="mt-1 text-sm text-muted">
                     {category.subheading}
                   </p>
 
-                  <p className="text-sm mt-2">
+                  <p className="mt-1 text-sm text-muted">
                     {category.description}
                   </p>
 
 
                   {/* ACTIONS */}
 
-                  <div className="flex gap-3 mt-5">
+                  <div className="mt-auto flex gap-3 pt-4">
 
                     <button
                       onClick={() =>
                         startEditing(category)
                       }
-                      className="px-4 py-2 border rounded"
+                      className="btn btn-secondary"
                     >
                       Edit
                     </button>
@@ -440,7 +444,7 @@ export default function CategoryManager() {
                       onClick={() =>
                         deleteCategory(category.id)
                       }
-                      className="px-4 py-2 bg-red-600 text-white rounded"
+                      className="btn btn-danger"
                     >
                       Delete
                     </button>
