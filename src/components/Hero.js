@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import HomeHeader from "@/components/HomeHeader";
 import HeroShowcase from "@/components/HeroShowcase";
 import { whatsappUrl } from "@/lib/contact";
 
 const BUTTON =
-  "inline-flex min-h-13 w-full items-center justify-center rounded-xl border-2 border-brand px-8 text-lg font-black shadow-[2px_3px_0px_var(--color-brand-deep)] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-none motion-reduce:transition-none sm:w-auto";
+  "group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border px-7 text-base font-semibold transition sm:w-auto";
 
 export default function Hero() {
   return (
@@ -43,12 +44,9 @@ export default function Hero() {
 
           {/* BUTTONS */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:480ms]">
-            <Link href="/Services" className={`${BUTTON} relative overflow-hidden bg-brand text-brand-gold hover:bg-brand-deep hover:text-white`}>
-              VISIT SHOP
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-white/30 motion-safe:animate-shine"
-              />
+            <Link href="/Services" className={`${BUTTON} border-brand bg-brand text-white shadow-lg shadow-brand/25 hover:bg-brand-deep`}>
+              Visit shop
+              <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
             </Link>
 
             <a
@@ -57,9 +55,10 @@ export default function Hero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BUTTON} text-brand bg-white/20 hover:bg-brand hover:text-brand-gold`}
+              className={`${BUTTON} border-line bg-white text-ink hover:border-brand hover:text-brand`}
             >
-              CONTACT US
+              <MessageCircle size={18} aria-hidden="true" />
+              Contact us
             </a>
           </div>
         </div>
