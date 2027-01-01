@@ -5,6 +5,13 @@
   --foreground: #5801B8;
 }
 
+/* Two-column hero: desktops, and any landscape screen wide enough for it */
+@custom-variant split {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-brand: #5801b8;
   --color-brand-deep: #2d0063;
