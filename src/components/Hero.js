@@ -33,18 +33,22 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* BOTTOM NAV (Border removed) */}
-        <div className="mt-3 sm:mt-4">
-          <ul className="flex justify-center sm:justify-end items-center gap-4 sm:gap-8 lg:gap-12 text-xs sm:text-base lg:text-[18px] list-none tracking-wide text-brand">
-            <li className="cursor-pointer hover:opacity-75 transition">
-              COLLECTIONS
+        {/* BOTTOM NAV */}
+        <nav aria-label="Primary" className="mt-2 sm:mt-3">
+          <ul className="flex flex-wrap justify-center sm:justify-end items-center gap-x-4 sm:gap-x-8 text-lg lg:text-xl tracking-wide">
+            <li>
+              <Link href="/categoriespage" className="inline-block py-2 underline-offset-4 hover:underline">
+                COLLECTIONS
+              </Link>
             </li>
-            <li>@</li>
-            <li className="cursor-pointer hover:opacity-75 transition">
-              NO LIMIT BRANDS
+            <li aria-hidden="true">@</li>
+            <li>
+              <Link href="/productspage" className="inline-block py-2 underline-offset-4 hover:underline">
+                NO LIMIT BRANDS
+              </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
       </header>
 
