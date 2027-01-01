@@ -4,10 +4,13 @@
 import { useEffect, useState } from "react";
 import { formatKsh } from "@/lib/format";
 import SectionHeader from "@/admin/sectionheader";
+import ProductEditor from "@/admin/producteditor";
 
 export default function ProductManager() {
   const [showForm, setShowForm] = useState(false);
   const [search, setSearch] = useState("");
+  const [editing, setEditing] = useState(null);
+  const [notice, setNotice] = useState({ type: "", text: "" });
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
 
@@ -66,6 +69,35 @@ export default function ProductManager() {
     loadCategories();
     loadProducts();
   }, []);
+
+  // ==============================
+  // DELETE PRODUCT
+  // ==============================
+
+  async function deleteProduct(product) {
+    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
+    setNotice({ type: "", text: "" });
+
+    // Usually the database refusing to remove a product that orders still point to
+    const failed = `Could not delete "${product.name}". If it has been ordered before, set its stock to 0 instead.`;
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/product/${product.id}`,
+        { method: "DELETE", credentials: "include" });
+
+      if (!response.ok) {
+        setNotice({ type: "error", text: failed });
+        return;
+      }
+
+      setNotice({ type: "success", text: `"${product.name}" was deleted.` });
+      loadProducts();
+    } catch (error) {
+      console.error("Delete product error:", error);
+      setNotice({ type: "error", text: failed });
+    }
+  }
 
   // ==============================
   // ADD FIELD
@@ -939,11 +971,16 @@ export default function ProductManager() {
 
       <div className="space-y-4">
         <input type="search" aria-label="Search products" placeholder="Search products" value={search} onChange={(e) => setSearch(e.target.value)} className="field max-w-sm" />
+        {notice.text && (
+          <p role={notice.type === "error" ? "alert" : "status"} className={notice.type === "error" ? "alert-error" : "alert-success"}>
+            {notice.text}
+          </p>
+        )}
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {products
             .filter((product) => product.name?.toLowerCase().includes(search.trim().toLowerCase()))
             .map((product) => (
-            <li key={product.id} className="card overflow-hidden">
+            <li key={product.id} className="card flex flex-col overflow-hidden">
               <div className="aspect-square bg-brand-soft">
                 {product.image && (
                   <img src={product.image} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -957,10 +994,32 @@ export default function ProductManager() {
                 </p>
                 <p>{categories.find((category) => category.id === product.category_id)?.name}</p>
               </div>
+              <div className="mt-auto flex flex-wrap gap-2 px-3 pb-3">
+                <button type="button" onClick={() => { setNotice({ type: "", text: "" }); setEditing(product); }} aria-label={`Edit ${product.name}`} className="btn btn-secondary flex-1">
+                  Edit
+                </button>
+                <button type="button" onClick={() => deleteProduct(product)} aria-label={`Delete ${product.name}`} className="btn btn-danger flex-1">
+                  Delete
+                </button>
+              </div>
             </li>
           ))}
         </ul>
       </div>
+
+      {editing && (
+        <ProductEditor
+          key={editing.id}
+          product={editing}
+          categories={categories}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setNotice({ type: "success", text: "Product updated." });
+            setEditing(null);
+            loadProducts();
+          }}
+        />
+      )}
 
     </section>
   );
