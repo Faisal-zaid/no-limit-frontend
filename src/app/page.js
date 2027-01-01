@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 
 export default function Home() {
     return (
-        <main className="bg-[radial-gradient(circle_at_50%_35%,_#FFD000_0%,_#FF9100_50%,_#E05300_100%)] min-h-screen w-full flex flex-col justify-between overflow-x-hidden">
+        <main className="bg-nolimit-poster min-h-screen w-full flex flex-col justify-between overflow-x-hidden">
             <Hero />
         </main>
     );
