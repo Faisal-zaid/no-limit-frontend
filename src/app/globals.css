@@ -122,6 +122,20 @@ body {
   --animate-twinkle: twinkle 3.2s ease-in-out infinite;
 }
 
+@keyframes shine {
+  0%,
+  65% {
+    translate: -150% 0;
+  }
+  100% {
+    translate: 450% 0;
+  }
+}
+
+@theme inline {
+  --animate-shine: shine 4s ease-in-out infinite;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {

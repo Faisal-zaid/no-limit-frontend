@@ -89,8 +89,12 @@ export default function Hero() {
 
           {/* BUTTONS */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-8 w-full sm:w-auto motion-safe:animate-rise-in [animation-delay:480ms]">
-            <Link href="/Services" className={`${BUTTON} bg-brand text-brand-gold hover:bg-brand-deep hover:text-white`}>
+            <Link href="/Services" className={`${BUTTON} relative overflow-hidden bg-brand text-brand-gold hover:bg-brand-deep hover:text-white`}>
               VISIT SHOP
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-white/30 motion-safe:animate-shine"
+              />
             </Link>
 
             <a
