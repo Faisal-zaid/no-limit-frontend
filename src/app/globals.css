@@ -104,6 +104,24 @@ body {
   --animate-float: float 5s ease-in-out infinite;
 }
 
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    rotate: 45deg;
+  }
+}
+
+@theme inline {
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
