@@ -21,13 +21,6 @@ function Layer({ name, alt = "", preload = false }) {
   );
 }
 
-const SPARKLES = [
-  "left-[22%] top-[4%] w-6 text-white",
-  "right-[4%] top-[42%] w-5 text-brand [animation-delay:1.1s]",
-  "left-[-1%] top-[50%] w-4 text-white [animation-delay:2s]",
-  "right-[16%] bottom-[-1%] w-6 text-brand-gold [animation-delay:0.6s]",
-];
-
 // Writes the pointer position (-1 to 1) into CSS variables; layers move by depth.
 function usePointerParallax() {
   const ref = useRef(null);
@@ -100,18 +93,6 @@ export default function HeroShowcase() {
           </div>
         </div>
       </div>
-
-      {SPARKLES.map((position) => (
-        <svg
-          key={position}
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={`pointer-events-none absolute hidden motion-safe:block motion-safe:animate-twinkle ${position}`}
-        >
-          <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z" />
-        </svg>
-      ))}
     </div>
   );
 }
