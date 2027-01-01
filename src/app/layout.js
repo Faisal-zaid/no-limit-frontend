@@ -15,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "No Limit Brands | Custom Branding & Merchandise, Nairobi",
+  title: {
+    default: "No Limit Brands | Custom Branding & Merchandise, Nairobi",
+    template: "%s | No Limit Brands",
+  },
   description:
     "Custom print, branding and merchandise in Nairobi for brands, events and businesses.",
 };
