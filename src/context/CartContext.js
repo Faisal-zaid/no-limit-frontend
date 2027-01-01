@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -315,9 +316,10 @@ export function CartProvider({ children }) {
   // CLEAR CART
   // =====================================================
 
-  function clearCart() {
+  // Stable identity: the checkout's payment polling depends on it.
+  const clearCart = useCallback(() => {
     setCart([]);
-  }
+  }, []);
 
   // =====================================================
   // CART TOTAL
@@ -342,6 +344,8 @@ export function CartProvider({ children }) {
 
   const value = {
     cart,
+
+    cartLoaded,
 
     addToCart,
 

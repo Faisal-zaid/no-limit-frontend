@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // imports for react hook form and zod
 
@@ -229,8 +229,7 @@ export default function CartPage() {
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState("");
 
-  useEffect(() => {
-    async function fetchMyOrders() {
+  const fetchMyOrders = useCallback(async () => {
       try {
         setOrdersLoading(true);
         setOrdersError("");
@@ -256,10 +255,11 @@ export default function CartPage() {
       } finally {
         setOrdersLoading(false);
       }
-    }
+    }, []);
 
+  useEffect(() => {
     fetchMyOrders();
-  }, []);
+  }, [fetchMyOrders]);
 
   // =====================================================
   // POLL PAYMENT STATUS
@@ -271,6 +271,8 @@ export default function CartPage() {
     }
 
     let attempts = 0;
+    let timer;
+    let cancelled = false;
 
     const maxAttempts = 60;
 
@@ -282,6 +284,7 @@ export default function CartPage() {
           `${process.env.NEXT_PUBLIC_API_URL}/mpesa/payment-status/${currentOrderId}`, { credentials: "include" });
 
         const data = await response.json();
+        if (cancelled) return;
 
         console.log("PAYMENT STATUS:", data);
 
@@ -352,14 +355,14 @@ export default function CartPage() {
 
         setPaymentMessage("Waiting for M-Pesa payment confirmation...");
 
-        setTimeout(checkPaymentStatus, 3000);
+        timer = setTimeout(checkPaymentStatus, 3000);
       } catch (error) {
         console.error("PAYMENT STATUS ERROR:", error);
 
         setPaymentMessage("Unable to check payment status. Please wait...");
 
         if (attempts < maxAttempts) {
-          setTimeout(checkPaymentStatus, 3000);
+          timer = setTimeout(checkPaymentStatus, 3000);
         } else {
           setIsSubmitting(false);
         }
@@ -368,8 +371,11 @@ export default function CartPage() {
 
     checkPaymentStatus();
 
-    // No cleanup needed for the simple timeout chain.
-  }, [currentOrderId, clearCart]);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [currentOrderId, clearCart, reset, fetchMyOrders]);
 
   // =====================================================
   // PLACE ORDER
