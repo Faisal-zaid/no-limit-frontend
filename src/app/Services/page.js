@@ -1,232 +1,111 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Categories from "@/components/Category";
-import Categorydescription from "@/components/Categorydes";
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
+import { Clock, PenTool, RefreshCw } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import PageHeading from "@/components/PageHeading";
+import QuoteBanner from "@/components/QuoteBanner";
+import { useCategories } from "@/lib/useCategories";
+import { whatsappUrl } from "@/lib/contact";
+
+const FEATURES = [
+  { Icon: PenTool, label: "Expert designers" },
+  { Icon: RefreshCw, label: "Unlimited revisions" },
+  { Icon: Clock, label: "Fast turnaround" },
+];
 
 export default function Services() {
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const { categories, loading, error } = useCategories();
+  const [selectedId, setSelectedId] = useState(null);
+  const active = categories.find((category) => category.id === selectedId) ?? categories[0];
 
   return (
-    <section className="min-h-screen bg-nolimit-poster">
+    <main className="flex-1">
       <SiteHeader />
 
-      {/* ================= SERVICES CONTENT ================= */}
+      <PageHeading title="Our services">
+        Custom print, branding and merchandise for businesses and events across Kenya.
+        Choose a service to see what we can make for you.
+      </PageHeading>
 
-      <div
-        className="
-        mx-[3%]
-        mt-6
-        lg:mt-[3%]
-      "
-      >
-        {/* =====================================================
-            MOBILE VERSION
-            ===================================================== */}
+      <div className="page-container space-y-10 pb-12">
+        {loading ? (
+          <div role="status" aria-label="Loading services" className="grid animate-pulse gap-6 lg:grid-cols-[17rem_1fr]">
+            <div className="h-11 rounded-xl bg-line lg:h-72" />
+            <div className="h-96 rounded-2xl bg-line" />
+          </div>
+        ) : !active ? (
+          <p className="card p-8 text-center text-muted">
+            {error
+              ? "We could not load our services. Please refresh the page and try again."
+              : "No services have been added yet."}
+          </p>
+        ) : (
+          <div className="grid items-start gap-4 lg:grid-cols-[17rem_1fr] lg:gap-6">
+            {/* A swipeable row on small screens, a sidebar on large ones */}
+            <nav aria-label="Services" className="min-w-0 lg:card lg:sticky lg:top-6 lg:p-2">
+              <ul className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto p-1 lg:mx-0 lg:max-h-[70vh] lg:flex-col lg:gap-1 lg:overflow-y-auto">
+                {categories.map((category) => (
+                  <li key={category.id} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(category.id)}
+                      aria-current={category.id === active.id ? "true" : undefined}
+                      className="chip lg:min-h-12 lg:w-full lg:rounded-xl lg:border-transparent lg:text-left lg:whitespace-normal lg:aria-[current]:bg-brand-soft lg:aria-[current]:text-brand"
+                    >
+                      {category.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-        <div className="lg:hidden">
-          {/* SHOW CATEGORIES WHEN NOTHING IS SELECTED */}
+            <article className="card overflow-hidden md:grid md:grid-cols-2">
+              <div className="aspect-[4/3] bg-brand-soft md:order-last md:aspect-auto md:min-h-80">
+                {active.image && (
+                  <img src={active.image} alt={active.name} className="h-full w-full object-cover" />
+                )}
+              </div>
 
-          {!selectedCategory && (
-            <div
-              className="
-              border
-              rounded-[15px]
-              w-full
-              bg-white
-            "
-            >
-              <h2
-                className="
-                border-b
-                px-6
-                py-3
-                font-semibold
-                text-lg
-              "
-              >
-                Services
-              </h2>
+              <div className="p-5 sm:p-8">
+                <h2 className="text-2xl font-bold text-ink">{active.name}</h2>
+                {active.subheading && (
+                  <p className="mt-1 font-medium text-brand">{active.subheading}</p>
+                )}
+                <p className="mt-4 leading-relaxed text-pretty text-muted">
+                  {active.description || `High quality ${active.name} products and services.`}
+                </p>
 
-              <div className="py-4">
-                <div
-                  className="
-                  flex
-                  justify-center
-                "
-                >
-                  <Categories onSelectCategory={setSelectedCategory} />
-                </div>
-
-                <div
-                  className="
-                  flex
-                  justify-center
-                  mb-3
-                "
-                >
-                  <Link
-                    href="/categoriespage"
-                    className="
-                      mt-3
-                      px-3
-                      py-1
-                      bg-purple-600
-                      text-white
-                      rounded-[6px]
-                      hover:bg-white
-                      hover:text-purple-600
-                      cursor-pointer
-                      border
-                      border-purple-600
-                    "
-                  >
-                    View all Services
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Link href={`/productspage?category=${active.id}`} className="btn btn-primary">
+                    View products
                   </Link>
+                  <a
+                    href={whatsappUrl(`Hello No Limit Brands, I'd like a quote for ${active.name}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    Get a quote
+                  </a>
                 </div>
+
+                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm text-muted">
+                  {FEATURES.map(({ Icon, label }) => (
+                    <li key={label} className="flex items-center gap-2">
+                      <Icon size={16} className="text-brand" aria-hidden="true" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          )}
-
-          {/* SHOW DESCRIPTION AFTER CATEGORY IS SELECTED */}
-
-          {selectedCategory && (
-            <div
-              className="
-              w-full
-              border
-              border-gray-200
-              rounded-xl
-              shadow-sm
-              overflow-hidden
-              bg-white
-            "
-            >
-              {/* BACK BUTTON */}
-
-              <div
-                className="
-                p-4
-                border-b
-              "
-              >
-                <button
-                  onClick={() => setSelectedCategory(null)}
-                  className="
-                    text-purple-600
-                    hover:text-purple-800
-                    font-medium
-                  "
-                >
-                  ← Back to Categories
-                </button>
-              </div>
-
-              {/* CATEGORY DESCRIPTION */}
-
-              <Categorydescription selectedCategory={selectedCategory} />
-            </div>
-          )}
-        </div>
-
-        {/* =====================================================
-            DESKTOP VERSION
-            ===================================================== */}
-
-        <div
-          className="
-          hidden
-          lg:flex
-          border
-          rounded-[20px]
-          gap-6
-          bg-white/80
-          backdrop-blur-sm
-        "
-        >
-          {/* ================= CATEGORIES ================= */}
-
-          <div
-            className="
-            border
-            rounded-[15px]
-            lg:min-w-[280px]
-            lg:ml-7
-            lg:mr-7
-            lg:mt-[3%]
-            lg:mb-[3%]
-            bg-white
-          "
-          >
-            <h2
-              className="
-              border-b
-              px-6
-              py-3
-              font-semibold
-              text-lg
-            "
-            >
-              Services
-            </h2>
-
-            <div>
-              <div className="w-full px-4 py-4">
-                <Categories onSelectCategory={setSelectedCategory} />
-              </div>
-
-              <div
-                className="
-                flex
-                justify-center
-                mb-3
-              "
-              >
-                <Link
-                  href="/categoriespage"
-                  className="
-                    mt-3
-                    px-3
-                    py-1
-                    bg-purple-600
-                    text-white
-                    rounded-[6px]
-                    hover:bg-white
-                    hover:text-purple-600
-                    cursor-pointer
-                    border
-                    border-purple-600
-                  "
-                >
-                  View all Categories
-                </Link>
-              </div>
-            </div>
+            </article>
           </div>
+        )}
 
-          {/* ================= CATEGORY DESCRIPTION ================= */}
-
-          <div
-            className="
-            flex-1
-            border
-            border-gray-200
-            rounded-xl
-            shadow-sm
-            overflow-hidden
-            mr-7
-            mt-[3%]
-            mb-[3%]
-            bg-white
-          "
-          >
-            <Categorydescription selectedCategory={selectedCategory} />
-          </div>
-        </div>
+        <QuoteBanner />
       </div>
-    </section>
+    </main>
   );
 }
