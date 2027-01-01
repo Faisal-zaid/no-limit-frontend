@@ -64,11 +64,9 @@ export default function Hero() {
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
             <h1 className="text-brand [text-shadow:0.035em_0.055em_0_var(--color-brand-deep)] text-[clamp(2.5rem,1.25rem+6.5vw,4.5rem)] lg:text-[clamp(3.5rem,min(1rem+4.8vw,11svh),5.75rem)] leading-[0.95] font-black uppercase">
-              NO LIMIT BRANDS
-              <br />
-              CRAFTED FOR
-              <br />
-              IMPACT
+              <span className="block text-balance">No Limit Brands</span>{" "}
+              <span className="block text-balance">Crafted for</span>{" "}
+              <span className="block">Impact</span>
             </h1>
           </div>
 
