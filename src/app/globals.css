@@ -93,25 +93,25 @@ body {
 @keyframes swing {
   0%,
   100% {
-    rotate: -1.6deg;
+    rotate: -0.8deg;
   }
   50% {
-    rotate: 1.6deg;
+    rotate: 0.8deg;
   }
 }
 
 @theme inline {
-  --animate-swing: swing 4.5s ease-in-out infinite;
+  --animate-swing: swing 7s ease-in-out infinite;
 }
 
 @keyframes float {
   50% {
-    translate: 0 -0.6rem;
+    translate: 0 -0.4rem;
   }
 }
 
 @theme inline {
-  --animate-float: float 5s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
 }
 
 @keyframes twinkle {

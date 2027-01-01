@@ -78,7 +78,7 @@ export default function HeroShowcase() {
           />
         </div>
       </div>
-      <div className="absolute inset-0" style={depth(14)}>
+      <div className="absolute inset-0" style={depth(10)}>
         <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:350ms]">
           {/* pivots on the hanger hook */}
           <div className="origin-[15.9%_10%] motion-safe:animate-swing">
@@ -86,7 +86,7 @@ export default function HeroShowcase() {
           </div>
         </div>
       </div>
-      <div className="absolute inset-0" style={depth(18)}>
+      <div className="absolute inset-0" style={depth(12)}>
         <div className="absolute inset-0 motion-safe:animate-drop-in [animation-delay:550ms]">
           <div className="motion-safe:animate-float">
             <Layer name="tote" alt="Branded tote bag" />
