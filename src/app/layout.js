@@ -20,6 +20,11 @@ export const metadata = {
     "Custom print, branding and merchandise in Nairobi for brands, events and businesses.",
 };
 
+export const viewport = {
+  themeColor: "#FF9100",
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html
