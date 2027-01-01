@@ -147,9 +147,9 @@ export default function Hero() {
           <Image
             src="/images/latest background2.png"
             alt="No Limit Brands"
-            width={570}
-            height={550}
-            priority
+            width={525}
+            height={475}
+            preload
             className="w-full max-w-[320px] sm:max-w-[460px] lg:max-w-[540px] h-auto object-contain drop-shadow-2xl"
           />
         </div>
