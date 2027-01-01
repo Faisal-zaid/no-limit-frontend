@@ -63,7 +63,7 @@ export default function Hero() {
       <section className="grid flex-1 content-center items-center gap-8 mt-4 sm:mt-6 split:grid-cols-2 lg:gap-12">
 
         {/* LEFT COLUMN: TEXT & CTA */}
-        <div className={`${londrina.className} [font-synthesis:none] w-full flex flex-col text-center split:text-left items-center split:items-start`}>
+        <div className={`${londrina.className} [font-synthesis:none] motion-safe:animate-rise-in w-full flex flex-col text-center split:text-left items-center split:items-start`}>
 
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
@@ -106,7 +106,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT COLUMN: HERO IMAGE */}
-        <div className="w-full flex justify-center split:justify-end">
+        <div className="w-full flex justify-center split:justify-end motion-safe:animate-rise-in [animation-delay:150ms]">
           <Image
             src="/images/latest background2.png"
             alt="Branded merchandise: roll-up banner, flag, umbrella, apron, tote bag, notebook, mug and lanyards"

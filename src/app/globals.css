@@ -39,6 +39,17 @@ body {
   }
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@theme inline {
+  --animate-rise-in: rise-in 0.6s ease-out both;
+}
+
 @layer utilities {
   /* Yellow to Orange Radial Gradient matching the poster background */
   .bg-nolimit-poster {
