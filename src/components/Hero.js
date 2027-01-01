@@ -66,7 +66,7 @@ export default function Hero() {
       <section className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 mt-6 sm:mt-10 lg:mt-12">
 
         {/* LEFT COLUMN: TEXT & CTA */}
-        <div className={`${londrina.className} w-full lg:w-1/2 flex flex-col text-center lg:text-left items-center lg:items-start`}>
+        <div className={`${londrina.className} [font-synthesis:none] w-full lg:w-1/2 flex flex-col text-center lg:text-left items-center lg:items-start`}>
 
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
 
           {/* DESCRIPTION */}
-          <div className="text-[16px] sm:text-[19px] lg:text-[21px] leading-[1.6] text-[#5801B8] font-extrabold max-w-xl">
+          <div className="text-[16px] sm:text-[19px] lg:text-[21px] leading-[1.6] text-[#5801B8] max-w-xl">
             <p>
               Delivering custom print and branding experiences that blend
               visual clarity with premium production. Built for brands,
