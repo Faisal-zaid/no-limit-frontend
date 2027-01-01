@@ -63,7 +63,7 @@ export default function Hero() {
 
           {/* HEADLINE */}
           <div className="mb-4 sm:mb-6">
-            <h1 className="text-brand drop-shadow-[2px_3px_0px_#2D0063] text-[clamp(2.5rem,1.25rem+6.5vw,4.5rem)] lg:text-[clamp(3.5rem,min(1rem+4.8vw,11svh),5.75rem)] leading-[0.95] font-black tracking-tight uppercase">
+            <h1 className="text-brand [text-shadow:0.035em_0.055em_0_var(--color-brand-deep)] text-[clamp(2.5rem,1.25rem+6.5vw,4.5rem)] lg:text-[clamp(3.5rem,min(1rem+4.8vw,11svh),5.75rem)] leading-[0.95] font-black uppercase">
               NO LIMIT BRANDS
               <br />
               CRAFTED FOR
