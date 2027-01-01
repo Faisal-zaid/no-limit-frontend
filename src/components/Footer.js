@@ -5,7 +5,7 @@ export default function Footer() {
 
         {/* Brand */}
         <div>
-          <h2 className="text-2xl font-bold">NO LIMITS</h2>
+          <h2 className="text-2xl font-bold">NO LIMIT BRANDS</h2>
           <p className="text-sm text-gray-400 mt-2">
             Shop without limits.
           </p>
@@ -38,7 +38,7 @@ export default function Footer() {
       {/* Bottom */}
       <div className="max-w-6xl mx-auto border-t border-gray-800 mt-8 pt-5">
         <p className="text-xs text-gray-500 text-center">
-          © {new Date().getFullYear()} No Limits. All rights reserved.
+          © {new Date().getFullYear()} No Limit Brands. All rights reserved.
         </p>
       </div>
     </footer>
